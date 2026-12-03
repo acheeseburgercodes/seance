@@ -20,10 +20,10 @@ const ACTIONS: Array<{ id: NonNullable<AskRequest['action']>; label: string }> =
 ];
 
 export default function Crypt() {
-  const { workspace, openTarget, openSource, index, toast } = useApp();
+  const { workspace, openTarget, openSource, index, toast, cryptTabs: tabs, cryptActive: active, setCrypt } = useApp();
   const [files, setFiles] = useState<FileRecord[]>([]);
-  const [tabs, setTabs] = useState<string[]>([]);
-  const [active, setActive] = useState<string | null>(null);
+  const setTabs = (fn: (t: string[]) => string[]) => setCrypt(fn(useApp.getState().cryptTabs), useApp.getState().cryptActive);
+  const setActive = (a: string | null) => setCrypt(useApp.getState().cryptTabs, a);
   const [content, setContent] = useState<Record<string, FileContent>>({});
   const [selection, setSelection] = useState<Selection | null>(null);
   const [pending, setPending] = useState<AskRequest | null>(null);
@@ -59,8 +59,10 @@ export default function Crypt() {
   }, [workspace, content]);
 
   useEffect(() => { if (openTarget) void open(openTarget.relPath); }, [openTarget]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Content is per-mount; reload the active tab after a remount or a reindex.
+  useEffect(() => { if (active && !content[active]) void open(active); }, [active, content]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    const h = () => { if (selection && active) setPending({ request: 'Explain the selected code', selection: { relPath: active, ...selection, text: selection.text.slice(0, 60_000) }, action: 'explain' }); else toast('Select some code or text first.'); };
+    const h = () => { if (selection && active) setPending({ id: `${Date.now()}`, request: 'Explain the selected code', selection: { relPath: active, ...selection, text: selection.text.slice(0, 60_000) }, action: 'explain' }); else toast('Select some code or text first.'); };
     window.addEventListener('seance:explain-selection', h);
     return () => window.removeEventListener('seance:explain-selection', h);
   }, [selection, active, toast]);
@@ -68,7 +70,7 @@ export default function Crypt() {
   const ask = (action: NonNullable<AskRequest['action']>) => {
     if (!active || !selection) return;
     const label = ACTIONS.find((a) => a.id === action)?.label ?? 'Explain';
-    setPending({ request: `${label}: ${active}:${selection.startLine}-${selection.endLine}`, selection: { relPath: active, startLine: selection.startLine, endLine: selection.endLine, text: selection.text.slice(0, 60_000) }, action });
+    setPending({ id: `${Date.now()}-${Math.random()}`, request: `${label}: ${active}:${selection.startLine}-${selection.endLine}`, selection: { relPath: active, startLine: selection.startLine, endLine: selection.endLine, text: selection.text.slice(0, 60_000) }, action });
     if (!showRight) setShowRight(true);
   };
 

@@ -23,6 +23,10 @@ interface AppState {
   forgeAgentId: string | null;
   conversationId: string | null;
   conceptId: string | null;
+  /** Crypt tabs live in the store so they survive a remount of the page. */
+  cryptTabs: string[];
+  cryptActive: string | null;
+  setCrypt: (tabs: string[], active: string | null) => void;
   go: (p: Page) => void;
   toast: (text: string, kind?: Toast['kind']) => void;
   dismiss: (id: number) => void;
@@ -56,6 +60,9 @@ export const useApp = create<AppState>((set, get) => ({
   forgeAgentId: null,
   conversationId: null,
   conceptId: null,
+  cryptTabs: [],
+  cryptActive: null,
+  setCrypt: (cryptTabs, cryptActive) => set({ cryptTabs, cryptActive }),
   go: (page) => {
     set({ page });
     const ws = get().workspace;
@@ -81,7 +88,7 @@ export const useApp = create<AppState>((set, get) => ({
   openWorkspace: async (id, page) => {
     const ws = await call('ws.open', { id });
     const [workspaces, index] = await Promise.all([call('ws.list'), call('index.status', { workspaceId: id })]);
-    set((s) => ({ workspace: ws, workspaces, index: { ...s.index, [id]: index }, openTarget: null, conversationId: null, conceptId: null }));
+    set((s) => ({ workspace: ws, workspaces, index: { ...s.index, [id]: index }, openTarget: null, conversationId: null, conceptId: null, cryptTabs: [], cryptActive: null }));
     const target: Page = page ?? (ws.type === 'concept' || ws.type === 'academic' ? 'athenaeum' : 'crypt');
     set({ page: target });
   },

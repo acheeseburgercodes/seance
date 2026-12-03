@@ -38,6 +38,11 @@ export interface ExecutionView {
 interface ExecState {
   byId: Record<string, ExecutionView>;
   latest: string | null;
+  /** executionId -> conversationId, so any panel showing a conversation can follow its runs. */
+  conv: Record<string, string>;
+  /** Bumps whenever an execution completes; panels refetch messages on change. */
+  completedTick: number;
+  track: (executionId: string, conversationId: string) => void;
   apply: (e: ExecutionEvent) => void;
   load: (id: string, events: ExecutionEvent[]) => void;
 }
@@ -91,10 +96,17 @@ function reduce(v: ExecutionView | undefined, e: ExecutionEvent): ExecutionView 
 export const useExec = create<ExecState>((set) => ({
   byId: {},
   latest: null,
+  conv: {},
+  completedTick: 0,
+  track: (executionId, conversationId) => set((s) => ({ conv: { ...s.conv, [executionId]: conversationId } })),
   apply: (e) => set((s) => {
     const v = reduce(s.byId[e.executionId], e);
     if (!v) return s;
-    return { byId: { ...s.byId, [e.executionId]: v }, latest: e.type === 'execution.started' ? e.executionId : s.latest };
+    return {
+      byId: { ...s.byId, [e.executionId]: v },
+      latest: e.type === 'execution.started' ? e.executionId : s.latest,
+      completedTick: e.type === 'execution.completed' ? s.completedTick + 1 : s.completedTick,
+    };
   }),
   load: (id, events) => set((s) => {
     let v: ExecutionView | undefined;

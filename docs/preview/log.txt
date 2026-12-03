@@ -1,0 +1,47 @@
+15:53:03 shot startup-cinematic
+15:53:03 OK   startup (3s)
+15:53:04 shot onboarding-ollama-detected
+15:53:04 OK   onboarding-ollama (1s)
+15:53:08 shot threshold
+15:53:08 OK   workspaces (4s)
+15:53:11 shot crypt-selection-actions
+15:53:16 shot crypt-explaining-live
+15:53:56 shot crypt-explanation
+15:53:56 OK   crypt-possession (49s)
+15:53:58 shot crypt-dependencies
+15:53:58 OK   crypt-dependencies (1s)
+15:53:58 OK   save-to-grimoire (0s)
+15:54:06 shot ritual-chamber-live
+15:55:01 shot ritual-chamber-complete
+15:55:03 shot ritual-timeline
+15:55:03 OK   ritual-architecture (65s)
+15:55:04 shot ritual-builder
+15:55:04 OK   ritual-builder (1s)
+15:55:08 shot soul-map
+15:55:10 shot ghost-files
+15:55:10 OK   soul-map (6s)
+15:55:12 shot grimoire
+15:55:12 OK   grimoire (2s)
+15:57:28 shot athenaeum-concept-map
+15:57:28 OK   academic-concept-map (136s)
+15:58:14 shot athenaeum-lesson
+15:58:14 OK   athenaeum-teach (46s)
+15:58:16 shot maths-engine
+15:58:16 OK   maths (1s)
+15:58:33 shot trial-question
+15:58:34 shot trial-graded
+15:58:34 OK   trial (18s)
+15:58:36 shot coven
+15:59:28 shot summoning-forge
+15:59:28 OK   coven-forge (54s)
+15:59:30 shot gateway-providers
+15:59:31 shot gateway-hermes
+15:59:32 shot gateway-usage
+15:59:32 OK   gateway (4s)
+15:59:35 shot settings-privacy
+15:59:35 OK   settings-privacy (2s)
+15:59:37 shot resurrection
+15:59:37 OK   resurrection (2s)
+15:59:38 shot command-palette
+15:59:38 OK   palette (1s)
+15:59:38 renderer errors: none

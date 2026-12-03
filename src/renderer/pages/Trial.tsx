@@ -21,6 +21,7 @@ export default function Trial() {
   const [active, setActive] = useState<string | null>(null);
   const [form, setForm] = useState({ conceptIds: [] as string[], topic: '', count: 5, types: ['mcq', 'short', 'numerical'] as QuestionType[], difficulty: 2, fromDocuments: true });
   const [busy, setBusy] = useState(false);
+  const [genError, setGenError] = useState<string | null>(null);
   const ready = !!agents.find((a) => a.id === 'spectre' && a.enabled && (a.providerId || a.runtimeId !== 'native'));
 
   const load = useCallback(async () => {
@@ -48,9 +49,15 @@ export default function Trial() {
           </div>
           <Toggle checked={form.fromDocuments} onChange={(v) => setForm({ ...form, fromDocuments: v })} label={<span className="text-[12px]">Ground in imported material</span>} />
           <Button variant="primary" className="w-full" disabled={!ready || busy || !form.types.length || (!form.conceptIds.length && !(form.topic || workspace.topic))}
-            onClick={async () => { setBusy(true); const a = await attempt(() => call('assess.generate', { workspaceId: workspace.id, ...form, topic: form.topic || (form.conceptIds.length ? null : workspace.topic) })); setBusy(false); if (a) { await load(); setActive(a.id); } }}>
+            onClick={async () => {
+              setBusy(true); setGenError(null);
+              try { const a = await call('assess.generate', { workspaceId: workspace.id, ...form, topic: form.topic || (form.conceptIds.length ? null : workspace.topic) }); await load(); setActive(a.id); }
+              catch (e) { setGenError((e as Error).message); }
+              setBusy(false);
+            }}>
             <Swords size={13} /> {busy ? 'The Spectre writes…' : 'Begin the trial'}
           </Button>
+          {genError && <p role="alert" className="text-[11.5px] text-bad">{genError}</p>}
         </Panel>
         <div className="rite px-1 text-[10px] text-muted">Previous trials</div>
         {list.map((a) => (

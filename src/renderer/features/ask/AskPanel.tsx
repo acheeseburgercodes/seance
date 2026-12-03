@@ -23,12 +23,18 @@ export const MODES: Array<{ id: ExecutionMode; label: string; hint: string }> = 
   { id: 'ritual', label: 'Ritual', hint: 'Run a saved workflow' },
 ];
 
-export interface AskRequest { request: string; selection?: AskInput['selection']; action?: AskInput['action'] }
+export interface AskRequest { id?: string; request: string; selection?: AskInput['selection']; action?: AskInput['action'] }
+
+/** Pending requests already sent; guards against re-sending the same request if a panel remounts. */
+const consumed = new Set<string>();
 
 /** Conversation with the Coven: mode, entities, level, memory, streaming answer and citations. */
 export function AskPanel({ pending, onPendingConsumed, compact = false }: { pending?: AskRequest | null; onPendingConsumed?: () => void; compact?: boolean }) {
   const { workspace, agents, settings, conversationId, setConversation, openSource, toast } = useApp();
   const execs = useExec((s) => s.byId);
+  const execConv = useExec((s) => s.conv);
+  const completedTick = useExec((s) => s.completedTick);
+  const track = useExec((s) => s.track);
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState('');
   const [mode, setMode] = useState<ExecutionMode>('guided');
@@ -37,7 +43,12 @@ export function AskPanel({ pending, onPendingConsumed, compact = false }: { pend
   const [memory, setMemory] = useState(true);
   const [workflowId, setWorkflowId] = useState<string | null>(null);
   const [workflows, setWorkflows] = useState<Array<{ id: string; name: string }>>([]);
-  const [current, setCurrent] = useState<string | null>(null);
+  // The live run is derived from the store, so a remounted panel still shows an in-flight séance.
+  const current = useMemo(() => {
+    if (!conversationId) return null;
+    const ids = Object.keys(execConv).filter((id) => execConv[id] === conversationId && execs[id]);
+    return ids.sort((a, b) => (execs[b]!.startedAt - execs[a]!.startedAt))[0] ?? null;
+  }, [execConv, execs, conversationId]);
   const [saved, setSaved] = useState<Record<string, boolean>>({});
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -51,8 +62,8 @@ export function AskPanel({ pending, onPendingConsumed, compact = false }: { pend
     void call('conv.messages', { id: conversationId }).then(setMessages).catch(() => setMessages([]));
   }, [conversationId]);
   useEffect(() => {
-    if (live && live.status !== 'running' && conversationId) void call('conv.messages', { id: conversationId }).then(setMessages);
-  }, [live?.status]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (conversationId && completedTick) void call('conv.messages', { id: conversationId }).then(setMessages);
+  }, [completedTick]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: 'smooth' }); }, [messages.length, live?.steps]);
   useEffect(() => {
     const summon = (e: Event) => { const id = (e as CustomEvent<string>).detail; setMode('direct'); setSelected([id]); };
@@ -70,14 +81,17 @@ export function AskPanel({ pending, onPendingConsumed, compact = false }: { pend
       workflowId, level, memoryEnabled: memory, selection: req.selection ?? null, action: req.action ?? null,
     }));
     if (!res) return;
-    setCurrent(res.executionId);
+    track(res.executionId, res.conversationId);
     if (res.conversationId !== conversationId) setConversation(res.conversationId);
     setMessages((m) => [...m, { id: `tmp-${res.executionId}`, conversationId: res.conversationId, role: 'user', agentId: null, content: req.selection ? `${req.request}\n\n> Selection: ${req.selection.relPath}:${req.selection.startLine}-${req.selection.endLine}` : req.request, citations: [], executionId: res.executionId, createdAt: Date.now() }]);
     setText('');
   };
 
   useEffect(() => {
-    if (pending) { void send(pending); onPendingConsumed?.(); }
+    if (!pending) return;
+    onPendingConsumed?.();
+    if (pending.id) { if (consumed.has(pending.id)) return; consumed.add(pending.id); }
+    void send(pending);
   }, [pending]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const cite = (r: SourceRef) => openSource({ relPath: r.relPath, line: r.startLine, endLine: r.endLine, page: r.page });
@@ -106,7 +120,7 @@ export function AskPanel({ pending, onPendingConsumed, compact = false }: { pend
         )}
         <div className="flex-1" />
         <Toggle checked={memory} onChange={setMemory} label={<span className="flex items-center gap-1 text-[11px] text-muted"><Brain size={12} /> Memory</span>} />
-        <Button size="sm" variant="quiet" onClick={() => { setConversation(null); setCurrent(null); }}>New</Button>
+        <Button size="sm" variant="quiet" onClick={() => setConversation(null)}>New</Button>
       </div>
       {(mode === 'direct' || mode === 'coven' || mode === 'grand') && (
         <div className="flex shrink-0 flex-wrap gap-1 border-b hairline px-3 py-2">

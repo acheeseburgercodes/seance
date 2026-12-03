@@ -14,6 +14,7 @@ export default function Athenaeum() {
   const [topic, setTopic] = useState(workspace?.topic ?? '');
   const [level, setLevel] = useState(settings?.defaultLevel ?? 'intermediate');
   const [busy, setBusy] = useState(false);
+  const [genError, setGenError] = useState<string | null>(null);
   const [pending, setPending] = useState<AskRequest | null>(null);
   const [next, setNext] = useState<{ concept: Concept | null; reason: string } | null>(null);
   const [tab, setTab] = useState<'learn' | 'cards' | 'math'>('learn');
@@ -29,7 +30,9 @@ export default function Athenaeum() {
   const generate = useCallback(async (t: string) => {
     if (!workspace || !t.trim()) return;
     setBusy(true);
-    const r = await attempt(() => call('concepts.generate', { workspaceId: workspace.id, topic: t.trim(), level }), 'The learning map is drawn.');
+    setGenError(null);
+    const r = await call('concepts.generate', { workspaceId: workspace.id, topic: t.trim(), level }).catch((e: Error) => { setGenError(e.message); return undefined; });
+    if (r) useApp.getState().toast('The learning map is drawn.', 'success');
     setBusy(false);
     if (r) { setConcepts(r); void load(); }
   }, [workspace, level, load]);
@@ -48,7 +51,7 @@ export default function Athenaeum() {
   const children = (id: string) => concepts.filter((c) => c.parentId === id);
 
   const teach = (c: Concept, how: string) => {
-    setPending({ request: `${how} "${c.name}"${workspace?.topic && workspace.topic !== c.name ? ` in the context of ${workspace.topic}` : ''}. ${c.summary}` });
+    setPending({ id: `${Date.now()}-${c.id}`, request: `${how} "${c.name}"${workspace?.topic && workspace.topic !== c.name ? ` in the context of ${workspace.topic}` : ''}. ${c.summary}` });
   };
 
   if (!workspace) return <Empty title="Open a workspace to study" />;
@@ -62,7 +65,8 @@ export default function Athenaeum() {
             <Button type="submit" size="sm" variant="primary" disabled={busy || !topic.trim() || !oracleReady} title={oracleReady ? 'Generate a concept map' : 'The Oracle needs a model provider'}><Wand2 size={12} /></Button>
           </form>
           {!oracleReady && <p className="text-[11px] text-warn">Assign a model to the Oracle to generate maps and lessons. You can still add concepts by hand.</p>}
-          {busy && <p className="text-[11px] text-violet-pale">Drawing the learning map…</p>}
+          {busy && <p className="text-[11px] text-violet-pale">Drawing the learning map… local models can take a minute.</p>}
+          {genError && <p role="alert" className="text-[11px] text-bad">{genError}</p>}
         </div>
         {next?.concept && (
           <button onClick={() => select(next.concept!)} className="m-2 rounded-lg bg-violet-deep/15 p-2.5 text-left shadow-[inset_0_0_0_1px_#5522A8]">

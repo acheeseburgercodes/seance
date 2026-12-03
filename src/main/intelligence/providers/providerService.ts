@@ -272,7 +272,13 @@ export class ProviderService {
           ok = true;
           return;
         } catch (e) {
-          if (opts.signal.aborted) throw new SeanceError('cancelled', 'Cancelled');
+          if (opts.signal.aborted) {
+            const reason = opts.signal.reason as { name?: string; message?: string } | undefined;
+            // Caller-supplied deadlines (agent budgets) are timeouts, not user cancellations.
+            if (reason?.name === 'TimeoutError') throw new SeanceError('timeout', `${p.name} did not finish within the agent's time limit. Local models can be slow on first load; raise the timeout in the Summoning Forge.`);
+            if (reason instanceof SeanceError) throw reason;
+            throw new SeanceError('cancelled', 'Cancelled');
+          }
           if (timeout.aborted) throw new SeanceError('timeout', `${p.name} did not respond within ${Math.round(p.timeoutMs / 1000)} s.`);
           const http = e instanceof ProviderHttpError ? e : null;
           const retryable = !started && (http ? http.status === 429 || http.status >= 500 : true);

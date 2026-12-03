@@ -10,27 +10,69 @@ import { SAFETY_PREAMBLE } from '../intelligence/runtimes/native';
 import { SeanceError, newId, now, truncate } from '../util';
 import { evaluateMath } from './math';
 
-const conceptMapSchema = z.object({
-  concepts: z.array(z.object({
-    name: z.string().min(1).max(120),
-    summary: z.string().max(600).default(''),
-    parent: z.string().max(120).nullable().optional(),
-    prerequisites: z.array(z.string().max(120)).max(8).default([]),
-  })).min(1).max(40),
-});
+const conceptSchema = z.preprocess((raw) => {
+  if (typeof raw === 'string') return { name: raw };
+  if (!raw || typeof raw !== 'object') return raw;
+  const c = { ...(raw as Record<string, unknown>) };
+  c.name ??= c.title ?? c.concept;
+  c.summary ??= c.description ?? c.definition ?? '';
+  if (typeof c.summary !== 'string') c.summary = String(c.summary);
+  c.summary = (c.summary as string).slice(0, 600);
+  if (typeof c.prerequisites === 'string') c.prerequisites = (c.prerequisites as string).split(/,\s*/).filter(Boolean);
+  if (Array.isArray(c.prerequisites)) c.prerequisites = c.prerequisites.map(String).slice(0, 8);
+  if (c.parent != null && typeof c.parent !== 'string') c.parent = null;
+  return c;
+}, z.object({
+  name: z.string().min(1).max(120),
+  summary: z.string().max(600).default(''),
+  parent: z.string().max(120).nullable().optional(),
+  prerequisites: z.array(z.string().max(120)).max(8).default([]),
+}));
+export const conceptMapSchema = z.preprocess(
+  (v) => (Array.isArray(v) ? { concepts: v } : v),
+  z.object({ concepts: z.array(z.unknown()).min(1).max(60) }).transform((o, ctx) => {
+    const ok = o.concepts.map((c) => conceptSchema.safeParse(c)).filter((r) => r.success).map((r) => r.data!).slice(0, 40);
+    if (!ok.length) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'no valid concepts' });
+    return { concepts: ok };
+  }),
+);
 
-const questionSchema = z.object({
+// Small local models vary their JSON: numbers instead of strings, "multiple_choice", "question" instead of "prompt",
+// a bare array instead of {questions}. Normalise those shapes, then validate strictly.
+const text = (max: number) => z.preprocess((v) => (v == null ? v : typeof v === 'string' ? v : JSON.stringify(v)), z.string().max(max));
+const TYPE_ALIASES: Record<string, string> = { multiple_choice: 'mcq', 'multiple-choice': 'mcq', mc: 'mcq', short_answer: 'short', numeric: 'numerical', number: 'numerical', calculation: 'numerical', long_answer: 'long', essay: 'long', code: 'code_output', debug: 'debugging', concept: 'conceptual' };
+const questionSchema = z.preprocess((raw) => {
+  if (!raw || typeof raw !== 'object') return raw;
+  const q = { ...(raw as Record<string, unknown>) };
+  q.prompt ??= q.question ?? q.text;
+  q.answer ??= q.correct_answer ?? q.correctAnswer ?? q.solution;
+  const t = String(q.type ?? (Array.isArray(q.options) && q.options.length ? 'mcq' : 'short')).toLowerCase().replace(/\s+/g, '_');
+  q.type = TYPE_ALIASES[t] ?? t;
+  if (typeof q.difficulty !== 'number') q.difficulty = Number(q.difficulty) || 2;
+  q.difficulty = Math.min(5, Math.max(1, Math.round(q.difficulty as number)));
+  if (Array.isArray(q.options)) q.options = q.options.slice(0, 6).map((o) => (typeof o === 'string' ? o : JSON.stringify(o)));
+  if (q.hint != null && typeof q.hint !== 'string') q.hint = String(q.hint);
+  return q;
+}, z.object({
   type: z.enum(['mcq', 'short', 'numerical', 'code_output', 'debugging', 'conceptual', 'long', 'viva']),
-  prompt: z.string().min(5).max(4000),
+  prompt: text(4000).pipe(z.string().min(5)),
   options: z.array(z.string().max(500)).max(6).default([]),
-  answer: z.string().min(1).max(4000),
-  explanation: z.string().max(4000).default(''),
+  answer: text(4000).pipe(z.string().min(1)),
+  explanation: text(4000).default(''),
   hint: z.string().max(600).nullable().optional(),
   difficulty: z.number().int().min(1).max(5).default(2),
-  concept: z.string().max(120).nullable().optional(),
-  source: z.string().max(400).nullable().optional(),
-});
-const questionsSchema = z.object({ questions: z.array(questionSchema).min(1).max(20) });
+  concept: text(120).nullable().optional(),
+  source: text(400).nullable().optional(),
+}));
+export const questionsSchema = z.preprocess(
+  (v) => (Array.isArray(v) ? { questions: v } : v),
+  z.object({ questions: z.array(z.unknown()).min(1).max(20) }).transform((o, ctx) => {
+    // Keep the questions that validate; drop the rest instead of failing the whole trial.
+    const ok = o.questions.map((q) => questionSchema.safeParse(q)).filter((r) => r.success).map((r) => r.data!);
+    if (!ok.length) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'no valid questions' });
+    return { questions: ok };
+  }),
+);
 const gradeSchema = z.object({ score: z.number().min(0).max(1), correct: z.boolean(), feedback: z.string().max(3000) });
 const cardsSchema = z.object({ cards: z.array(z.object({ front: z.string().min(1).max(600), back: z.string().min(1).max(2000) })).min(1).max(30) });
 
@@ -54,9 +96,11 @@ export class AcademicService {
 
   private async json<T>(agentId: string, workspaceId: string, system: string, user: string, schema: z.ZodType<T, z.ZodTypeDef, unknown>, files: string[], purpose: string, maxTokens = 2500): Promise<T> {
     const { providerId, modelId, agent } = this.model(agentId);
+    // Structured study output is long; allow the provider's own timeout when it is the larger one.
+    const timeoutMs = Math.max(agent.budget.timeoutMs, this.providers.get(providerId).timeoutMs);
     for (let attempt = 0; attempt < 2; attempt++) {
       const res = await this.providers.complete(providerId, {
-        model: modelId, jsonMode: true, temperature: attempt ? 0.2 : agent.temperature ?? 0.4, maxTokens, signal: AbortSignal.timeout(agent.budget.timeoutMs),
+        model: modelId, jsonMode: true, temperature: attempt ? 0.2 : agent.temperature ?? 0.4, maxTokens, signal: AbortSignal.timeout(timeoutMs),
         messages: [{ role: 'system', content: `${SAFETY_PREAMBLE}\n\n${agent.instructions}\n\n${system}\nReply with JSON only.` }, { role: 'user', content: user }],
       }, { agentId, workspaceId, executionId: null, files, purpose, explicit: true });
       try {
