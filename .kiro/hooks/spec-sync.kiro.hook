@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Spec sync",
+  "description": "Keeps tasks.md honest when specs or the code they describe change.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": [".kiro/specs/**/*.md"] },
+  "then": { "type": "askAgent", "prompt": "A spec changed. Check that the matching tasks.md marks [x] only for items that are implemented and covered by a named test, and that requirements.md and design.md still match the real module paths. Update tasks.md where they diverge." }
+}

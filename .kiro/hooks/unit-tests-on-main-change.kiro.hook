@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Unit tests on main-process change",
+  "description": "Runs the Vitest suite inside Electron's Node when main-process or shared code changes.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/main/**/*.ts", "src/shared/**/*.ts"] },
+  "then": { "type": "askAgent", "prompt": "Run `npm test`. If a test fails, determine whether the code or the test expectation is wrong, fix the cause, and re-run. Add a test for any new behaviour or failure path." }
+}

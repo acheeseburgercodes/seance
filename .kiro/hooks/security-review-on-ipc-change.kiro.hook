@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Security review on IPC change",
+  "description": "Reviews the renderer/main boundary whenever IPC or preload code changes.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/shared/ipc.ts", "src/main/ipc/**", "src/preload/**", "src/main/index.ts"] },
+  "then": { "type": "askAgent", "prompt": "Review the change against .kiro/steering/security-boundaries.md: every channel has a Zod input schema in src/shared/ipc.ts and is validated in handlers.ts; the preload exposes no Node API or arbitrary channel; no credential is returned to the renderer; file paths go through resolveInside(); BrowserWindow keeps contextIsolation, sandbox and no nodeIntegration. Report any violation and fix it." }
+}

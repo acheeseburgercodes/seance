@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Typecheck on save",
+  "description": "Runs the strict TypeScript check when source files change.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/**/*.ts", "src/**/*.tsx"] },
+  "then": { "type": "askAgent", "prompt": "Run `npm run typecheck` in the project root. If it fails, fix the reported errors in the files you changed without weakening types (no `any`, no ts-ignore), then re-run it." }
+}

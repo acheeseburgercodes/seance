@@ -1,0 +1,32 @@
+appId: app.seance.desktop
+productName: SÉANCE
+copyright: Copyright © 2026 SÉANCE contributors
+directories:
+  output: release
+  buildResources: assets
+files:
+  - out/**
+  - package.json
+  - "!node_modules/tree-sitter-wasms/out/**"
+  - node_modules/tree-sitter-wasms/package.json
+  # Only the grammars SÉANCE maps (see src/main/parsers/code.ts)
+  - node_modules/tree-sitter-wasms/out/tree-sitter-{typescript,tsx,javascript,python,java,kotlin,go,rust,c,cpp,c_sharp,ruby,php,swift,lua,scala,bash,dart,zig,elixir,solidity,vue}.wasm
+asarUnpack:
+  - node_modules/better-sqlite3/**
+  - node_modules/web-tree-sitter/**
+  - node_modules/tree-sitter-wasms/**
+extraResources:
+  - from: examples
+    to: examples
+npmRebuild: false
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  # Code signing is not configured. Set CSC_LINK / CSC_KEY_PASSWORD in CI to sign.
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: SÉANCE

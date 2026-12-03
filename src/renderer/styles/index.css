@@ -1,0 +1,127 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/cinzel/500.css';
+@import '@fontsource/cinzel/700.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import 'katex/dist/katex.min.css';
+@import '@xyflow/react/dist/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --abyss: #030205;
+  --void: #08070b;
+  --obsidian: #0e0b14;
+  --surface: #15101d;
+  --rim: #2d203f;
+  --violet: #8950e6;
+  --spectral: #a779ff;
+  --deep: #5522a8;
+  --pale: #d5bfff;
+  --moon: #eeeaf4;
+  --muted: #93899f;
+  --fx: 1; /* animation intensity, set from settings */
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 13.5px;
+  -webkit-font-smoothing: antialiased;
+  background: var(--abyss);
+  color: var(--moon);
+  overflow: hidden;
+  user-select: none;
+}
+input, textarea, [contenteditable], .selectable { user-select: text; }
+
+::selection { background: rgba(137, 80, 230, 0.45); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #241a33; border-radius: 8px; border: 2px solid var(--void); }
+::-webkit-scrollbar-thumb:hover { background: #3a2a52; }
+::-webkit-scrollbar-track { background: transparent; }
+
+*:focus-visible { outline: 1px solid var(--spectral); outline-offset: 2px; border-radius: 4px; }
+
+/* Matte panel with a faint ornamental rim and inner violet breath. */
+.panel {
+  background: linear-gradient(180deg, rgba(21, 16, 29, 0.92), rgba(14, 11, 20, 0.92));
+  box-shadow: inset 0 0 0 1px var(--rim), inset 0 1px 0 rgba(213, 191, 255, 0.04), inset 0 0 40px rgba(85, 34, 168, 0.05);
+  border-radius: 10px;
+}
+.hairline { border-color: var(--rim); }
+.ornament {
+  position: relative;
+}
+.ornament::before, .ornament::after {
+  content: '';
+  position: absolute;
+  width: 9px; height: 9px;
+  border: 1px solid rgba(167, 121, 255, 0.45);
+  transform: rotate(45deg);
+  top: -5px;
+  background: var(--abyss);
+}
+.ornament::before { left: 18px; }
+.ornament::after { right: 18px; }
+
+.rite { font-family: Cinzel, serif; letter-spacing: 0.14em; text-transform: uppercase; }
+.script { font-family: 'Cormorant Garamond', serif; }
+
+.glow-text { text-shadow: 0 0 calc(18px * var(--fx)) rgba(167, 121, 255, 0.55); }
+
+/* Manuscript reading surface for explanations and the Grimoire. */
+.manuscript { line-height: 1.7; font-size: 14px; color: #e4dcef; user-select: text; }
+.manuscript h1, .manuscript h2, .manuscript h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: var(--pale); margin: 1.2em 0 0.4em; line-height: 1.2; }
+.manuscript h1 { font-size: 1.7em; }
+.manuscript h2 { font-size: 1.4em; }
+.manuscript h3 { font-size: 1.15em; }
+.manuscript p { margin: 0.6em 0; }
+.manuscript ul, .manuscript ol { padding-left: 1.4em; margin: 0.5em 0; }
+.manuscript li { margin: 0.2em 0; }
+.manuscript ul { list-style: none; }
+.manuscript ul > li::before { content: '✦'; color: var(--violet); margin-left: -1.1em; margin-right: 0.45em; font-size: 0.7em; position: relative; top: -0.1em; }
+.manuscript ol { list-style: decimal; }
+.manuscript code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: #1a1325; padding: 0.1em 0.35em; border-radius: 4px; color: #e3d3ff; }
+.manuscript pre { background: #0b0910; border: 1px solid var(--rim); border-radius: 8px; padding: 12px 14px; overflow: auto; margin: 0.8em 0; }
+.manuscript pre code { background: none; padding: 0; color: #ddd3ea; font-size: 12.5px; }
+.manuscript blockquote { border-left: 2px solid var(--deep); padding-left: 12px; color: #c9bdd8; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.08em; }
+.manuscript a { color: var(--spectral); text-decoration: underline; text-underline-offset: 3px; }
+.manuscript table { border-collapse: collapse; margin: 0.8em 0; font-size: 0.92em; }
+.manuscript th, .manuscript td { border: 1px solid var(--rim); padding: 4px 8px; }
+.manuscript hr { border: none; border-top: 1px solid var(--rim); margin: 1.2em 0; }
+.manuscript .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+.cite {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; margin: 0 1px; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; line-height: 18px; vertical-align: 1px; cursor: pointer; color: var(--pale); background: rgba(137, 80, 230, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(167, 121, 255, 0.35); transition: background 160ms, box-shadow 160ms;
+}
+.cite:hover { background: rgba(137, 80, 230, 0.3); box-shadow: inset 0 0 0 1px var(--spectral), 0 0 12px -2px rgba(167, 121, 255, calc(0.6 * var(--fx))); }
+.cite[data-status='missing_file'], .cite[data-status='out_of_range'] { color: #f0a7b0; background: rgba(229, 114, 127, 0.12); box-shadow: inset 0 0 0 1px rgba(229, 114, 127, 0.4); text-decoration: line-through; }
+.cite[data-status='stale'] { color: #f0d79a; background: rgba(230, 194, 110, 0.12); box-shadow: inset 0 0 0 1px rgba(230, 194, 110, 0.4); }
+
+/* Monaco: selected-line spectral illumination */
+.seance-highlight { background: rgba(137, 80, 230, 0.16); box-shadow: inset 2px 0 0 var(--spectral); }
+.seance-gutter { background: var(--spectral); width: 3px !important; margin-left: 3px; border-radius: 2px; }
+
+/* React Flow theme */
+.react-flow { --xy-background-color: transparent; --xy-edge-stroke: #3a2a52; --xy-minimap-background-color: #0b0910; --xy-controls-button-background-color: #15101d; --xy-controls-button-border-color: #2d203f; --xy-controls-button-color: #d5bfff; --xy-controls-button-background-color-hover: #1f1630; }
+.react-flow__attribution { display: none; }
+.react-flow__node { font-family: Inter, sans-serif; }
+.react-flow__minimap { border-radius: 8px; box-shadow: inset 0 0 0 1px #2d203f; }
+.react-flow__edge.inferred path { stroke-dasharray: 4 5; }
+
+@media (prefers-reduced-motion: reduce) { :root { --fx: 0; } }
+.reduced * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+.soulmap .react-flow__handle { opacity: 0; pointer-events: none; }
+.soulmap .react-flow__node { animation: node-in 420ms ease-out both; }
+@keyframes node-in { from { opacity: 0; } } /* opacity only: React Flow positions nodes with transform */
