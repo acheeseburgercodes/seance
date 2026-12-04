@@ -93,7 +93,7 @@ export function HauntedStudy({ onDoor }: { onDoor?: () => void }) {
         {lightning && <div className="absolute inset-0 bg-[#c9d2e6]" style={{ opacity: state?.flashing ? 0.4 : 0.12 }} />}
       </div>
       <button type="button" onClick={onKnock} aria-label="Knock on the window" title="The window"
-        className="absolute left-[8%] top-[6%] h-[52%] w-[62%] cursor-pointer rounded-lg focus-visible:outline-1" />
+        className="absolute left-[8%] top-[6%] z-10 h-[52%] w-[62%] cursor-pointer rounded-lg focus-visible:outline-1" />
 
       {/* a spirit photograph hanging on the wall; at later stages it is not the same photograph */}
       <figure className="absolute right-[9%] top-[9%] w-[17%] min-w-[96px] p-[5px] shadow-[0_20px_60px_#000]" style={{ background: '#17120d', ...shift(-6) }} aria-label="A photograph on the wall">
