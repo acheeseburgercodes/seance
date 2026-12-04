@@ -6,6 +6,8 @@ SÉANCE is a local-first, multi-agent desktop workspace for understanding codeba
 
 Built for Kiroween 2026 with Kiro (see [How Kiro was used](#how-kiro-was-used) and [the submission write-up](docs/kiroween.md)).
 
+[Download SÉANCE 0.1.0 for Windows x64](https://github.com/acheeseburgercodes/seance/releases/download/v0.1.0/SEANCE-Setup-0.1.0-x64.exe) · [Release notes and checksum](https://github.com/acheeseburgercodes/seance/releases/tag/v0.1.0) · [Devpost submission copy](docs/devpost-submission.md)
+
 ![Threshold with the Haunting on](docs/screenshots/v2-study-watcher.png)
 ![Crypt: a selection explained with verified citations](docs/screenshots/v2-crypt.png)
 ![Ritual Chamber: the real execution plan](docs/screenshots/v2-ritual.png)
@@ -53,7 +55,7 @@ npm run dev
 
 Other scripts: `npm run typecheck`, `npm test` (Vitest inside Electron's Node), `npm run test:e2e` (builds, then Playwright drives the real app), `npm run dist` (NSIS installer in `release/`). The app icon is `assets/icon.svg`; regenerate `assets/icon.png` with `node_modules\electron\dist\electron.exe scripts/render-icon.cjs`.
 
-Prebuilt installer: see the repository's Releases page (`SÉANCE Setup 0.1.0.exe`, unsigned, so SmartScreen will warn).
+Prebuilt installer: [`SEANCE-Setup-0.1.0-x64.exe`](https://github.com/acheeseburgercodes/seance/releases/download/v0.1.0/SEANCE-Setup-0.1.0-x64.exe). It is unsigned, so SmartScreen will warn. Verify SHA-256 `37D72B61F861B49E48BBEE4742FF6387455F419072F1213A45757B2900101A03` before running.
 
 ## First run
 
@@ -72,6 +74,7 @@ Without any model you can still browse, search, trace dependencies, view the Sou
 - [Security and privacy](docs/security.md)
 - [Known limitations](docs/limitations.md)
 - [Kiroween submission](docs/kiroween.md)
+- [Devpost-ready description and testing instructions](docs/devpost-submission.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## How Kiro was used

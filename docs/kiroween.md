@@ -83,6 +83,9 @@ only allows local media. No frames from games or films are used.
 
 - [x] Public repository with an OSI licence and the `.kiro/` directory committed
 - [x] Working Windows build (`npm run dist`)
+- [x] Public Windows x64 release with SHA-256 checksum
 - [x] Write-up of Kiro usage (this file and the README)
-- [ ] Demo video (about 3 minutes) uploaded to YouTube or Vimeo and linked on Devpost
-- [ ] Devpost form: category, repository URL, video URL, description
+- [x] Devpost-ready description and testing instructions (`docs/devpost-submission.md`)
+- [x] Demo video rendered below the three-minute limit from real product captures
+- [ ] Upload the demo publicly to YouTube and paste its URL into Devpost and `docs/devpost-submission.md`
+- [ ] Submit the Devpost form: Costume Contest, repository URL, release URL, video URL and description
