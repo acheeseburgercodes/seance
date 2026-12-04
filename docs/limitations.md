@@ -9,7 +9,8 @@ Stated plainly so nothing is over-claimed.
 - **MCP client for third-party tool servers.** SÉANCE *serves* MCP tools to Hermes; it does not yet consume other MCP servers.
 - **LangGraph** integration.
 - **Three.js visualisations.** Effects use 2D canvas and SVG by design for low-end hardware.
-- **Audio.** Settings exist but no audio assets ship, so the switches are disabled.
+- **Audio.** The Haunting's sounds are synthesised live with Web Audio (no recorded audio ships). They are off until you turn them on in Settings.
+- **Haunting media** is a fixed set of public-domain and openly licensed clips and photographs (see `THIRD_PARTY_NOTICES.md`); it does not come from, or imitate, any game or film. Footage pauses under reduced motion and low-performance mode.
 - **Symbolic integration / equation solving.** The maths engine evaluates, converts units, differentiates and simplifies; it does not integrate or solve symbolically.
 - Parallel nodes in Rituals are fan-out markers; there is no explicit join node (the next node waits for all its inputs).
 

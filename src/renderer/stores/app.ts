@@ -3,7 +3,7 @@ import type { AgentConfig, AppSettings, IndexProgress, ProviderConfig, RuntimeCo
 import { call } from '../lib/api';
 
 export type Page =
-  | 'threshold' | 'crypt' | 'ritual' | 'coven' | 'forge' | 'soulmap' | 'grimoire' | 'athenaeum' | 'trial' | 'resurrection' | 'gateway' | 'settings';
+  | 'threshold' | 'crypt' | 'ritual' | 'coven' | 'forge' | 'soulmap' | 'grimoire' | 'athenaeum' | 'trial' | 'resurrection' | 'gateway' | 'settings' | 'room13';
 
 export interface Toast { id: number; kind: 'info' | 'error' | 'success'; text: string }
 export interface OpenTarget { relPath: string; line?: number; endLine?: number; page?: number }

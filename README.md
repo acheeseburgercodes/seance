@@ -4,13 +4,22 @@
 
 SÉANCE is a local-first, multi-agent desktop workspace for understanding codebases and learning academic material. You open a project or import your notes, and a council of agents (The Coven) explores, explains, verifies and remembers, with every claim tied to a clickable `file:line` citation. It runs on Windows with free local models through Ollama or any OpenAI-compatible server, and can also use cloud providers and a connected [Hermes Agent](https://github.com/NousResearch/hermes-agent) runtime.
 
-Built for the Kiroween 2026 Costume Contest with Kiro (see [How Kiro was used](#how-kiro-was-used)).
+Built for Kiroween 2026 with Kiro (see [How Kiro was used](#how-kiro-was-used) and [the submission write-up](docs/kiroween.md)).
 
-![Threshold](docs/screenshots/threshold.png)
-![Crypt: a selection explained with verified citations](docs/screenshots/crypt.png)
-![Ritual Chamber: the real execution plan as a constellation](docs/screenshots/ritual-chamber.png)
+![Threshold with the Haunting on](docs/screenshots/v2-study-watcher.png)
+![Crypt: a selection explained with verified citations](docs/screenshots/v2-crypt.png)
+![Ritual Chamber: the real execution plan](docs/screenshots/v2-ritual.png)
 
-> Screenshots use the bundled demo workspace and a mock local model so they are reproducible (`tests/e2e/screenshots.spec.ts`).
+> Screenshots use the bundled demo workspace and a mock local model so they are reproducible (`tests/e2e/shots-v2.spec.ts`).
+
+## The Haunting (optional)
+
+On first run SÉANCE asks whether you want a plain workspace, atmosphere only, or the full Haunting. It is off by default, jump scares need a second explicit switch, and any key ends a scare. When on, the Threshold becomes a study composited from real footage and nineteenth-century spirit photographs (all public domain or openly licensed, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); a figure called the Watcher escalates as you find twelve hidden fragments, and the name they spell opens Room XIII from the hidden terminal (`Ctrl+``). Scares never fire while a séance or indexing is running, while you type, in a dialog, or on the Gateway, Settings, Trial or Forge pages. Horror state lives in its own settings row; agents, tools and exports never see it.
+
+| Scare previews (Settings → Haunted experience) | |
+| --- | --- |
+| ![Knock](docs/screenshots/v2-scare-1-knock.png) | ![Reflection](docs/screenshots/v2-scare-2-reflection.png) |
+| ![Corridor](docs/screenshots/v2-scare-5-corridor.png) | ![Static](docs/screenshots/v2-scare-4-static.png) |
 
 ## What it does
 
@@ -42,7 +51,9 @@ cd node_modules/better-sqlite3; npx --no-install prebuild-install --runtime elec
 npm run dev
 ```
 
-Other scripts: `npm run typecheck`, `npm test` (Vitest inside Electron's Node), `npm run test:e2e` (builds, then Playwright drives the real app), `npm run dist` (NSIS installer in `release/`).
+Other scripts: `npm run typecheck`, `npm test` (Vitest inside Electron's Node), `npm run test:e2e` (builds, then Playwright drives the real app), `npm run dist` (NSIS installer in `release/`). The app icon is `assets/icon.svg`; regenerate `assets/icon.png` with `node_modules\electron\dist\electron.exe scripts/render-icon.cjs`.
+
+Prebuilt installer: see the repository's Releases page (`SÉANCE Setup 0.1.0.exe`, unsigned, so SmartScreen will warn).
 
 ## First run
 
@@ -67,7 +78,7 @@ Without any model you can still browse, search, trace dependencies, view the Sou
 
 The `.kiro/` directory is part of the repository:
 
-- **`.kiro/specs/`**: 14 specs (requirements in EARS form, design, tasks) covering architecture, design system, providers, runtimes, Hermes, agent configuration, orchestration, indexing, retrieval and memory, project intelligence, academic learning, graphs, security, and testing/distribution. `tasks.md` files mark only tested work as done and list what remains.
+- **`.kiro/specs/`**: 15 specs (requirements in EARS form, design, tasks) covering architecture, design system, providers, runtimes, Hermes, agent configuration, orchestration, indexing, retrieval and memory, project intelligence, academic learning, graphs, security, testing/distribution, and the Haunting with the visual overhaul. `tasks.md` files mark only tested work as done and list what remains.
 - **`.kiro/steering/`**: product, tech, design language, agent behaviour, security boundaries, performance, coding standards and testing rules that Kiro applies while editing.
 - **`.kiro/hooks/`**: typecheck on save, unit tests on main-process changes, a security review whenever IPC or preload code changes, and spec/task sync.
 

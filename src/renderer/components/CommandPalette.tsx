@@ -79,8 +79,8 @@ export function CommandPalette() {
             <ul className="max-h-[52vh] overflow-auto py-1.5" role="listbox">
               {filtered.map((c, idx) => (
                 <li key={c.id} id={c.id} role="option" aria-selected={idx === i} onMouseEnter={() => setI(idx)} onClick={() => run(c)}
-                  className={`mx-1.5 flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 ${idx === i ? 'bg-violet-deep/25 shadow-[inset_0_0_0_1px_#5522A8]' : ''}`}>
-                  <Glyph name={c.group === 'Summon' ? agents.find((a) => `summon-${a.id}` === c.id)?.avatar ?? 'star' : 'star'} size={14} color={idx === i ? '#D5BFFF' : '#5d4f70'} />
+                  className={`mx-1.5 flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 ${idx === i ? 'bg-violet-deep/25 shadow-[inset_0_0_0_1px_#3b3466]' : ''}`}>
+                  <Glyph name={c.group === 'Summon' ? agents.find((a) => `summon-${a.id}` === c.id)?.avatar ?? 'star' : 'star'} size={14} color={idx === i ? '#d9d2ff' : '#5c5c66'} />
                   <span className="flex-1 truncate text-[13px]">{c.label}</span>
                   {c.hint && <span className="truncate text-[11px] text-muted">{c.hint}</span>}
                   <span className="w-20 text-right text-[10px] uppercase tracking-wider text-muted/60">{c.group}</span>

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import type { StepState } from '../stores/executions';
+import { AgentFigure } from './AgentFigure';
 
 /** Original line-art glyphs for each entity. Drawn from simple geometry; no third-party art. */
 const GLYPHS: Record<string, string[]> = {
@@ -34,19 +35,24 @@ export function Glyph({ name, size = 28, color = 'currentColor', strokeWidth = 1
   );
 }
 
-/** An agent's sigil. Only illuminated when the agent is genuinely queued or executing. */
-export function AgentSigil({ avatar, accent, state = 'dormant', size = 44, label }: { avatar: string; accent: string; state?: StepState; size?: number; label?: string }) {
+/** An agent's figure. Only animated when the agent is genuinely queued or executing. */
+export function AgentSigil(p: { avatar: string; accent: string; state?: StepState; size?: number; label?: string }) {
+  return <AgentFigure {...p} />;
+}
+
+/** The v1 glyph badge, kept for compact contexts. */
+export function AgentGlyphBadge({ avatar, accent, state = 'dormant', size = 44, label }: { avatar: string; accent: string; state?: StepState; size?: number; label?: string }) {
   const active = state === 'active';
   const lit = state !== 'dormant';
-  const color = state === 'failed' ? '#E5727F' : lit ? accent : '#4a3d5c';
+  const color = state === 'failed' ? '#E5727F' : lit ? accent : '#3f3f47';
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }} aria-label={label ? `${label}: ${state}` : undefined} title={label ? `${label} — ${state}` : undefined}>
       {active && <span className="absolute inset-0 animate-pulseRing rounded-full" style={{ boxShadow: `0 0 0 1px ${accent}` }} />}
       <span className="absolute inset-0 rounded-full transition-all duration-500"
-        style={{ background: lit ? `radial-gradient(circle, ${accent}22 0%, transparent 70%)` : 'transparent', boxShadow: active ? `0 0 calc(22px * var(--fx)) -4px ${accent}` : 'none', border: `1px solid ${lit ? `${accent}77` : '#2D203F'}` }} />
+        style={{ background: lit ? `radial-gradient(circle, ${accent}22 0%, transparent 70%)` : 'transparent', boxShadow: active ? `0 0 calc(22px * var(--fx)) -4px ${accent}` : 'none', border: `1px solid ${lit ? `${accent}77` : '#26262b'}` }} />
       <Glyph name={avatar} size={size * 0.58} color={color} strokeWidth={state === 'completed' ? 1.6 : 1.3} />
-      {state === 'completed' && <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-ok shadow-[0_0_0_2px_#030205]" />}
-      {state === 'failed' && <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-bad shadow-[0_0_0_2px_#030205]" />}
+      {state === 'completed' && <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-ok shadow-[0_0_0_2px_#070708]" />}
+      {state === 'failed' && <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-bad shadow-[0_0_0_2px_#070708]" />}
     </div>
   );
 }
@@ -58,7 +64,7 @@ export function PortalSigil({ size = 300, awake = false, onClick }: { size?: num
     <motion.button type="button" onClick={onClick} aria-label="SÉANCE sigil" className="relative rounded-full focus:outline-none" style={{ width: size, height: size }} whileHover={{ scale: 1.015 }}>
       <div className="absolute inset-[12%] rounded-full animate-breathe" style={{ background: 'radial-gradient(circle, rgba(137,80,230,0.22) 0%, rgba(85,34,168,0.08) 45%, transparent 70%)' }} />
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} fill="none" className="absolute inset-0">
-        <g stroke="#A779FF" strokeWidth={1} strokeLinecap="round">
+        <g stroke="#b4a5ff" strokeWidth={1} strokeLinecap="round">
           <motion.circle cx={r(1)} cy={r(1)} r={r(0.94)} strokeOpacity={0.35} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.2, ease: 'easeInOut' }} />
           <motion.circle cx={r(1)} cy={r(1)} r={r(0.78)} strokeOpacity={0.5} strokeDasharray="2 7" initial={{ rotate: 0 }} animate={{ rotate: awake ? 360 : 0 }} transition={{ duration: 120, repeat: Infinity, ease: 'linear' }} style={{ originX: '50%', originY: '50%' }} />
           {[0, 1].map((k) => {
@@ -74,7 +80,7 @@ export function PortalSigil({ size = 300, awake = false, onClick }: { size?: num
             return <motion.line key={i} x1={r(1) + Math.cos(a) * r(0.86)} y1={r(1) + Math.sin(a) * r(0.86)} x2={r(1) + Math.cos(a) * r(0.9)} y2={r(1) + Math.sin(a) * r(0.9)} strokeOpacity={0.6} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 + i * 0.04 }} />;
           })}
         </g>
-        <motion.circle cx={r(1)} cy={r(1)} r={r(0.05)} fill="#D5BFFF" initial={{ opacity: 0 }} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 4, repeat: Infinity, delay: 2 }} />
+        <motion.circle cx={r(1)} cy={r(1)} r={r(0.05)} fill="#d9d2ff" initial={{ opacity: 0 }} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 4, repeat: Infinity, delay: 2 }} />
       </svg>
     </motion.button>
   );

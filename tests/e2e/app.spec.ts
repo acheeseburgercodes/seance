@@ -50,14 +50,20 @@ test.afterAll(async () => { await server.close(); });
 
 test('first run: onboarding, offline exploration, provider setup through the Gateway, grounded answer', async () => {
   const { app, page } = await launch();
-  // The opening cinematic plays once on first launch; skip it.
+  // First run asks about the Haunting before anything else; choose the plain workspace.
+  await expect(page.getByRole('dialog', { name: 'Choose your experience' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: /^Off/ })).toHaveAttribute('aria-checked', 'true');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  // The opening sequence plays once after that; skip it.
   const skip = page.getByText('Click or press any key to skip');
   if (await skip.isVisible({ timeout: 4000 }).catch(() => false)) await skip.click();
   await expect(skip).toBeHidden();
   await expect(page.getByText('Awaken the intelligence')).toBeVisible();
   await expect(page.getByText(/Ollama/).first()).toBeVisible();
   await page.getByRole('button', { name: 'Continue without a model' }).click();
-  await expect(page.getByRole('heading', { name: 'Séance' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What will you uncover tonight?' })).toBeVisible();
+  // Off means off: no study, no reliquary.
+  await expect(page.getByRole('button', { name: 'Knock on the window' })).toHaveCount(0);
 
   // The folder picker is a native dialog; create the workspace through the same IPC call it makes.
   const ws = (await invoke(page, 'ws.create', { name: 'Demo project', type: 'code', rootPath: project })) as { id: string };

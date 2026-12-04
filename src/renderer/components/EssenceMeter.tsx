@@ -30,8 +30,8 @@ export function EssenceMeter({ compact = false }: { compact?: boolean }) {
         </select>
         <div className="relative h-7 w-7">
           <svg viewBox="0 0 28 28" className="h-7 w-7 -rotate-90">
-            <circle cx="14" cy="14" r="11" stroke="#2D203F" strokeWidth="2.5" fill="none" />
-            <circle cx="14" cy="14" r="11" stroke={ratio > 0.85 ? '#E5727F' : '#A779FF'} strokeWidth="2.5" fill="none" strokeDasharray={`${ratio * 69} 69`} strokeLinecap="round" />
+            <circle cx="14" cy="14" r="11" stroke="#26262b" strokeWidth="2.5" fill="none" />
+            <circle cx="14" cy="14" r="11" stroke={ratio > 0.85 ? '#E5727F' : '#b4a5ff'} strokeWidth="2.5" fill="none" strokeDasharray={`${ratio * 69} 69`} strokeLinecap="round" />
           </svg>
           <span className="absolute inset-0 flex items-center justify-center font-mono text-[8px] text-muted">{daily ? `${Math.round(ratio * 100)}` : '∞'}</span>
         </div>
@@ -43,7 +43,7 @@ export function EssenceMeter({ compact = false }: { compact?: boolean }) {
       <div className="grid grid-cols-3 gap-2">
         {MODES.map((m) => (
           <button key={m.id} onClick={() => void updateSettings({ essenceMode: m.id })}
-            className={clsx('rounded-lg p-3 text-left transition-all', settings.essenceMode === m.id ? 'bg-violet-deep/25 shadow-[inset_0_0_0_1px_#8950E6]' : 'bg-void shadow-rim hover:bg-surface')}>
+            className={clsx('rounded-lg p-3 text-left transition-all', settings.essenceMode === m.id ? 'bg-violet-deep/25 shadow-[inset_0_0_0_1px_#9d8cf2]' : 'bg-void shadow-rim hover:bg-surface')}>
             <div className="rite text-[11px] text-violet-pale">{m.label}</div>
             <div className="mt-1 text-[11px] leading-snug text-muted">{m.desc}</div>
           </button>

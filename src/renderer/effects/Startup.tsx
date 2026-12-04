@@ -16,7 +16,7 @@ export function Startup({ onDone }: { onDone: () => void }) {
           style={{ left: `${50 + Math.cos(i * 2.4) * (20 + (i % 7) * 4)}%`, top: `${50 + Math.sin(i * 2.4) * (16 + (i % 5) * 5)}%` }}
           initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: [0, 0.8, 0.2], scale: 1, y: -20 }} transition={{ duration: 3, delay: 0.2 + (i % 10) * 0.08 }} />
       ))}
-      <svg width="180" height="180" viewBox="0 0 32 32" fill="none" stroke="#A779FF" strokeWidth="0.5" strokeLinecap="round">
+      <svg width="180" height="180" viewBox="0 0 32 32" fill="none" stroke="#b4a5ff" strokeWidth="0.5" strokeLinecap="round">
         {['M16 3 L28 24 H4 Z', 'M16 29 L4 8 H28 Z', 'M16 11 a5 5 0 1 0 0.01 0', 'M16 1.5 a14.5 14.5 0 1 0 0.01 0'].map((d, i) => (
           <motion.path key={d} d={d} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 1.3, delay: 0.4 + i * 0.25, ease: 'easeInOut' }} />
         ))}

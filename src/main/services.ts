@@ -5,6 +5,7 @@ import { AcademicService } from './academic/academicService';
 import { openDatabase, type DB } from './database/db';
 import { WorkspaceWatcher } from './filesystem/watcher';
 import { GraphService } from './graph/graphService';
+import { HorrorStore } from './horror/store';
 import { Indexer } from './indexing/indexer';
 import { AgentService } from './intelligence/agents/agentService';
 import { UsageLedger } from './intelligence/budgets/ledger';
@@ -47,6 +48,7 @@ export interface Services {
   academic: AcademicService;
   graph: GraphService;
   toolServer: HermesToolServer;
+  horror: HorrorStore;
   watch(workspaceId: string): void;
   dispose(): Promise<void>;
 }
@@ -139,7 +141,7 @@ export function createServices(dataDir: string, cipher: Cipher, emit: Emit): Ser
 
   return {
     db, dataDir, settings, vault, workspaces, parsers, indexer, search, grimoire, ledger, disclosures, providers, tools, native, runtimes, agents, workflows,
-    engine, academic, graph, toolServer, watch,
+    engine, academic, graph, toolServer, watch, horror: new HorrorStore(db),
     async dispose() {
       await watcher?.w.stop();
       await toolServer.stop();

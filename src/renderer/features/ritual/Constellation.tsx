@@ -31,16 +31,16 @@ export function Constellation({ v, agents, supervisorId }: { v: ExecutionView | 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full" role="img" aria-label="Execution constellation">
       <defs>
-        <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#8950E6" stopOpacity="0.35" /><stop offset="100%" stopColor="#8950E6" stopOpacity="0" /></radialGradient>
+        <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#9d8cf2" stopOpacity="0.35" /><stop offset="100%" stopColor="#9d8cf2" stopOpacity="0" /></radialGradient>
       </defs>
-      <circle cx={cx} cy={cy} r={205} stroke="#2D203F" strokeDasharray="2 8" fill="none" />
-      <circle cx={cx} cy={cy} r={120} stroke="#1f1630" fill="none" />
+      <circle cx={cx} cy={cy} r={205} stroke="#26262b" strokeDasharray="2 8" fill="none" />
+      <circle cx={cx} cy={cy} r={120} stroke="#1c1c20" fill="none" />
       <circle cx={cx} cy={cy} r={70} fill="url(#core)" opacity={anyActive ? 1 : 0.35} />
       {/* supervisor links */}
       {steps.map((s) => {
         const p = pos.get(s.id)!;
         const st = v?.steps[s.id]?.state ?? 'dormant';
-        return <line key={`sup-${s.id}`} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke={st === 'active' ? '#5522A8' : '#1a1325'} strokeWidth={1} />;
+        return <line key={`sup-${s.id}`} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke={st === 'active' ? '#3b3466' : '#1a1a1e'} strokeWidth={1} />;
       })}
       {/* dependency edges */}
       {steps.flatMap((s) => s.dependsOn.map((dep) => {
@@ -51,9 +51,9 @@ export function Constellation({ v, agents, supervisorId }: { v: ExecutionView | 
         const path = `M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`;
         return (
           <g key={`${dep}-${s.id}`}>
-            <path d={path} fill="none" stroke={done ? '#8950E6' : '#2D203F'} strokeOpacity={done ? 0.7 : 1} strokeWidth={1.2} />
+            <path d={path} fill="none" stroke={done ? '#9d8cf2' : '#26262b'} strokeOpacity={done ? 0.7 : 1} strokeWidth={1.2} />
             {st === 'active' && (
-              <circle r={3} fill="#D5BFFF">
+              <circle r={3} fill="#d9d2ff">
                 <animateMotion dur="1.6s" repeatCount="indefinite" path={path} />
               </circle>
             )}
@@ -64,7 +64,7 @@ export function Constellation({ v, agents, supervisorId }: { v: ExecutionView | 
       <foreignObject x={cx - 34} y={cy - 34} width={68} height={68}>
         <div className="flex h-full items-center justify-center">{sup && <AgentSigil avatar={sup.avatar} accent={sup.accent} state={v?.status === 'running' ? 'active' : v ? 'completed' : 'dormant'} size={60} label={sup.name} />}</div>
       </foreignObject>
-      <text x={cx} y={cy + 48} textAnchor="middle" className="fill-[#93899F] text-[10px]" style={{ letterSpacing: '0.14em' }}>{sup?.name.toUpperCase()}</text>
+      <text x={cx} y={cy + 48} textAnchor="middle" className="fill-[#8b8b94] text-[10px]" style={{ letterSpacing: '0.14em' }}>{sup?.name.toUpperCase()}</text>
       {/* steps */}
       {steps.map((s) => {
         const p = pos.get(s.id)!;
@@ -75,17 +75,17 @@ export function Constellation({ v, agents, supervisorId }: { v: ExecutionView | 
         return (
           <g key={s.id}>
             {st === 'active' && toolCount > 0 && Array.from({ length: Math.min(3, toolCount) }, (_, i) => (
-              <motion.circle key={i} r={2.5} cx={p.x + 30} cy={p.y} initial={{ cx: p.x + 30, cy: p.y }} fill={a?.accent ?? '#A779FF'} animate={{ cx: [p.x + 30, p.x, p.x - 30, p.x, p.x + 30], cy: [p.y, p.y + 30, p.y, p.y - 30, p.y] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'linear', delay: i * 0.8 }} />
+              <motion.circle key={i} r={2.5} cx={p.x + 30} cy={p.y} initial={{ cx: p.x + 30, cy: p.y }} fill={a?.accent ?? '#b4a5ff'} animate={{ cx: [p.x + 30, p.x, p.x - 30, p.x, p.x + 30], cy: [p.y, p.y + 30, p.y, p.y - 30, p.y] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'linear', delay: i * 0.8 }} />
             ))}
             <foreignObject x={p.x - 26} y={p.y - 26} width={52} height={52}>
               <div className="flex h-full items-center justify-center">{a ? <AgentSigil avatar={a.avatar} accent={a.accent} state={st} size={46} label={a.name} /> : <span className="text-[10px] text-muted">{s.agentId}</span>}</div>
             </foreignObject>
-            <text x={p.x} y={p.y + 40} textAnchor="middle" className="fill-[#EEEAF4] text-[11px]">{a?.name.replace(/^The /, '') ?? s.agentId}</text>
-            <text x={p.x} y={p.y + 53} textAnchor="middle" className="fill-[#93899F] text-[9.5px]">{st}{sv?.subagents.length ? ` · ${sv.subagents.length} subagent(s)` : ''}</text>
+            <text x={p.x} y={p.y + 40} textAnchor="middle" className="fill-[#ececef] text-[11px]">{a?.name.replace(/^The /, '') ?? s.agentId}</text>
+            <text x={p.x} y={p.y + 53} textAnchor="middle" className="fill-[#8b8b94] text-[9.5px]">{st}{sv?.subagents.length ? ` · ${sv.subagents.length} subagent(s)` : ''}</text>
           </g>
         );
       })}
-      {!steps.length && <text x={cx} y={cy + 110} textAnchor="middle" className="fill-[#93899F] text-[12px]">The circle is quiet. Ask a question to begin a séance.</text>}
+      {!steps.length && <text x={cx} y={cy + 110} textAnchor="middle" className="fill-[#8b8b94] text-[12px]">The circle is quiet. Ask a question to begin a séance.</text>}
     </svg>
   );
 }

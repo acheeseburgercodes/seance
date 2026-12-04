@@ -22,10 +22,10 @@ monaco.editor.defineTheme('seance', {
     { token: 'function', foreground: 'E6D7FF' },
   ],
   colors: {
-    'editor.background': '#08070B', 'editor.foreground': '#E4DCEF', 'editorLineNumber.foreground': '#3f3450', 'editorLineNumber.activeForeground': '#A779FF',
-    'editor.selectionBackground': '#5522A866', 'editor.inactiveSelectionBackground': '#5522A833', 'editor.lineHighlightBackground': '#15101D',
-    'editorCursor.foreground': '#A779FF', 'editorIndentGuide.background1': '#1a1325', 'scrollbarSlider.background': '#2D203F88', 'editorWidget.background': '#0E0B14',
-    'editorGutter.background': '#08070B', 'minimap.background': '#08070B',
+    'editor.background': '#0c0c0e', 'editor.foreground': '#d6d6dc', 'editorLineNumber.foreground': '#3f3450', 'editorLineNumber.activeForeground': '#b4a5ff',
+    'editor.selectionBackground': '#3b346666', 'editor.inactiveSelectionBackground': '#3b346633', 'editor.lineHighlightBackground': '#17171a',
+    'editorCursor.foreground': '#b4a5ff', 'editorIndentGuide.background1': '#1a1a1e', 'scrollbarSlider.background': '#26262b88', 'editorWidget.background': '#111113',
+    'editorGutter.background': '#0c0c0e', 'minimap.background': '#0c0c0e',
   },
 });
 

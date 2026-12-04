@@ -27,7 +27,7 @@ export default function Resurrection() {
               {r.changedFiles.length > 0 && <Button variant="primary" onClick={() => void attempt(() => call('index.start', { workspaceId: workspace.id, full: false }), 'Reindexing changed files.')}><RefreshCw size={13} /> Reindex changes</Button>}
             </div>
           </Panel>
-          <Panel title="Last conversation" bodyClass="p-4 text-[12.5px] text-[#c9bdd8]">{r.lastConversation?.lastMessage ? `${r.lastConversation.lastMessage}…` : 'None yet.'}</Panel>
+          <Panel title="Last conversation" bodyClass="p-4 text-[12.5px] text-[#c4c4cc]">{r.lastConversation?.lastMessage ? `${r.lastConversation.lastMessage}…` : 'None yet.'}</Panel>
           <Panel title={`Changed since last visit (${r.changedFiles.length})`} className="col-span-2" bodyClass="max-h-80 overflow-auto p-3">
             {r.changedFiles.map((f) => (
               <button key={f.relPath} onClick={() => openSource({ relPath: f.relPath })} className="flex w-full items-center gap-2 rounded px-2 py-1 text-left text-[12.5px] hover:bg-surface">

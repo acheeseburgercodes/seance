@@ -51,7 +51,7 @@ const loadMermaid = () => {
   mermaidReady ??= import('mermaid').then((m) => {
     m.default.initialize({
       startOnLoad: false, securityLevel: 'strict', theme: 'base', fontFamily: 'Inter',
-      themeVariables: { background: '#0b0910', primaryColor: '#1a1325', primaryTextColor: '#eeeaf4', primaryBorderColor: '#8950E6', lineColor: '#A779FF', secondaryColor: '#15101d', tertiaryColor: '#0e0b14' },
+      themeVariables: { background: '#0b0b0d', primaryColor: '#1a1a1e', primaryTextColor: '#ececef', primaryBorderColor: '#9d8cf2', lineColor: '#b4a5ff', secondaryColor: '#17171a', tertiaryColor: '#111113' },
     });
     return m.default;
   });
@@ -75,7 +75,7 @@ export const Markdown = memo(function Markdown({ text, citations, onCite, classN
         try {
           const { svg } = await mermaid.render(`mmd-${++mermaidSeq}`, code.textContent ?? '');
           const holder = document.createElement('div');
-          holder.className = 'my-3 overflow-auto rounded-lg border border-rim bg-[#0b0910] p-3';
+          holder.className = 'my-3 overflow-auto rounded-lg border border-rim bg-[#0b0b0d] p-3';
           holder.innerHTML = DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_TAGS: ['foreignObject'] });
           code.parentElement?.replaceWith(holder);
         } catch {

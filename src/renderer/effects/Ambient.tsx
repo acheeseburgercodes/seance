@@ -23,7 +23,7 @@ export function Ambient() {
     resize();
     const rnd = (a: number, b: number) => a + Math.random() * (b - a);
     const dust = settings.effects.particles ? Array.from({ length: Math.round(60 * k) }, () => ({ x: rnd(0, w), y: rnd(0, h), r: rnd(0.4, 1.4), vx: rnd(-0.06, 0.06), vy: rnd(-0.12, -0.02), a: rnd(0.15, 0.6), p: rnd(0, Math.PI * 2) })) : [];
-    const fog = settings.effects.fog ? Array.from({ length: 5 }, (_, i) => ({ x: rnd(0, w), y: rnd(h * 0.3, h), r: rnd(220, 420), vx: rnd(-0.08, 0.08) * (i % 2 ? 1 : -1), hue: i % 2 ? 'rgba(85,34,168,' : 'rgba(137,80,230,' })) : [];
+    const fog = settings.effects.fog ? Array.from({ length: 5 }, (_, i) => ({ x: rnd(0, w), y: rnd(h * 0.3, h), r: rnd(220, 420), vx: rnd(-0.08, 0.08) * (i % 2 ? 1 : -1), hue: i % 2 ? 'rgba(60,62,72,' : 'rgba(90,92,104,' })) : [];
     let mx = 0, my = 0;
     const onMove = (e: MouseEvent) => { mx = (e.clientX / w - 0.5) * 2; my = (e.clientY / h - 0.5) * 2; };
     window.addEventListener('mousemove', onMove);
@@ -47,7 +47,7 @@ export function Ambient() {
         d.x += d.vx; d.y += d.vy; d.p += 0.02;
         if (d.y < -4) { d.y = h + 4; d.x = rnd(0, w); }
         const alpha = d.a * (0.6 + 0.4 * Math.sin(d.p)) * k;
-        ctx.fillStyle = `rgba(213,191,255,${alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(200,200,210,${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(d.x + mx * 3 * d.r, d.y + my * 3 * d.r, d.r, 0, Math.PI * 2);
         ctx.fill();
@@ -79,7 +79,7 @@ export function CursorParticles() {
       if (t - lastT < 40) return;
       lastT = t;
       const dot = document.createElement('span');
-      dot.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:3px;height:3px;border-radius:50%;background:#D5BFFF;pointer-events:none;z-index:90;opacity:.7;transition:transform .9s ease-out,opacity .9s ease-out`;
+      dot.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:3px;height:3px;border-radius:50%;background:#d9d2ff;pointer-events:none;z-index:90;opacity:.7;transition:transform .9s ease-out,opacity .9s ease-out`;
       document.body.appendChild(dot);
       requestAnimationFrame(() => { dot.style.transform = `translate(${(Math.random() - 0.5) * 14}px, ${-8 - Math.random() * 10}px)`; dot.style.opacity = '0'; });
       setTimeout(() => dot.remove(), 950);

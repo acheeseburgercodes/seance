@@ -168,13 +168,13 @@ function Runtimes({ type }: { type: 'hermes' | 'external' }) {
     <div className="grid grid-cols-[1fr_420px] gap-5">
       <div className="space-y-3">
         {type === 'hermes' ? (
-          <div className="panel p-4 text-[12.5px] leading-relaxed text-[#c9bdd8]">
+          <div className="panel p-4 text-[12.5px] leading-relaxed text-[#c4c4cc]">
             <p><b className="text-violet-pale">Hermes Agent</b> (Nous Research) connects through its documented API server. In <span className="font-mono">~/.hermes/.env</span> set <span className="font-mono">API_SERVER_ENABLED=true</span> and <span className="font-mono">API_SERVER_KEY=…</span>, then run <span className="font-mono">hermes gateway</span>. It listens on <span className="font-mono">http://127.0.0.1:8642</span> by default.</p>
             <p className="mt-2 text-muted">SÉANCE uses /v1/runs with streamed run events, so tool calls and subagent delegations appear live in the Ritual Chamber; cancellation calls /v1/runs/&#123;id&#125;/stop. Hermes chooses its own model in its config. Its autonomous loop expects tool calling and large context windows (its local-model guide targets 64K+), so very small local models may not cope. In that case use native orchestration.</p>
             <p className="mt-2 text-warn">Hermes's own built-in tools (terminal, files, browser) are governed by Hermes's configuration and approval system, not by SÉANCE. Restrict its toolsets in Hermes, or run it with its Docker backend, before pointing it at sensitive work.</p>
           </div>
         ) : (
-          <div className="panel p-4 text-[12.5px] leading-relaxed text-[#c9bdd8]">External agents must implement the <span className="font-mono">seance-agent/1</span> protocol (GET /health, POST /execute with SSE events, POST /cancel). See docs/external-agent-protocol.md. A plain OpenAI-compatible model server is not an agent: add it as a model provider instead.</div>
+          <div className="panel p-4 text-[12.5px] leading-relaxed text-[#c4c4cc]">External agents must implement the <span className="font-mono">seance-agent/1</span> protocol (GET /health, POST /execute with SSE events, POST /cancel). See docs/external-agent-protocol.md. A plain OpenAI-compatible model server is not an agent: add it as a model provider instead.</div>
         )}
         <div className="flex justify-end"><Button variant="primary" onClick={() => edit()}><Plus size={13} /> Add {type === 'hermes' ? 'Hermes instance' : 'external agent'}</Button></div>
         {list.map((r) => {

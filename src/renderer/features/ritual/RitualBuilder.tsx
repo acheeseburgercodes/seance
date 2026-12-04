@@ -11,7 +11,7 @@ type NodeType = WorkflowDef['nodes'][number]['type'];
 type Data = WorkflowDef['nodes'][number]['data'] & Record<string, unknown>;
 
 const TYPES: Array<{ type: NodeType; label: string; color: string }> = [
-  { type: 'retrieval', label: 'Retrieval', color: '#8950E6' }, { type: 'agent', label: 'Agent', color: '#A779FF' }, { type: 'parallel', label: 'Parallel group', color: '#7C5CFF' },
+  { type: 'retrieval', label: 'Retrieval', color: '#9d8cf2' }, { type: 'agent', label: 'Agent', color: '#b4a5ff' }, { type: 'parallel', label: 'Parallel group', color: '#8f80e8' },
   { type: 'condition', label: 'Condition', color: '#E6C26E' }, { type: 'memory', label: 'Memory', color: '#9D7BD8' }, { type: 'verify', label: 'Verification', color: '#C9B6FF' },
   { type: 'approval', label: 'User approval', color: '#E5727F' }, { type: 'output', label: 'Output', color: '#7FD1AE' },
 ];
@@ -21,7 +21,7 @@ function RitualNode({ data, type, selected }: NodeProps<Node<Data>>) {
   const agents = useApp((s) => s.agents);
   const a = agents.find((x) => x.id === data.agentId);
   return (
-    <div className="min-w-[150px] rounded-lg bg-surface px-3 py-2 text-[12px]" style={{ boxShadow: `inset 0 0 0 1px ${selected ? t.color : '#2D203F'}${data.__error ? ', 0 0 0 1px #E5727F' : ''}` }}>
+    <div className="min-w-[150px] rounded-lg bg-surface px-3 py-2 text-[12px]" style={{ boxShadow: `inset 0 0 0 1px ${selected ? t.color : '#26262b'}${data.__error ? ', 0 0 0 1px #E5727F' : ''}` }}>
       <Handle type="target" position={Position.Top} style={{ background: t.color }} />
       <div className="text-[9.5px] uppercase tracking-wider" style={{ color: t.color }}>{t.label}</div>
       <div className="truncate text-moon">{data.label || a?.name || data.query || data.condition || '—'}</div>
@@ -109,8 +109,8 @@ export function RitualBuilder() {
       <div className="relative min-w-0 flex-1">
         {nodes.length ? (
           <ReactFlow nodes={nodes} edges={edges} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect} nodeTypes={nodeTypes} onNodeClick={(_e, n) => setSel(n.id)} onPaneClick={() => setSel(null)} fitView colorMode="dark" deleteKeyCode={['Delete', 'Backspace']}>
-            <Background color="#1f1630" gap={22} />
-            <MiniMap pannable zoomable nodeColor="#5522A8" maskColor="rgba(3,2,5,0.7)" />
+            <Background color="#1c1c20" gap={22} />
+            <MiniMap pannable zoomable nodeColor="#3b3466" maskColor="rgba(3,2,5,0.7)" />
             <Controls showInteractive={false} />
           </ReactFlow>
         ) : (

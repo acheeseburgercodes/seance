@@ -92,7 +92,7 @@ export default function Crypt() {
           <button className="px-2 text-muted hover:text-moon" onClick={() => setShowLeft((v) => !v)} aria-label="Toggle explorer">{showLeft ? <PanelLeftClose size={15} /> : <PanelLeftOpen size={15} />}</button>
           <div className="flex min-w-0 flex-1 overflow-x-auto">
             {tabs.map((t) => (
-              <div key={t} className={clsx('group flex h-9 shrink-0 cursor-pointer items-center gap-2 border-r hairline px-3 text-[12px]', t === active ? 'bg-obsidian text-moon shadow-[inset_0_-1px_0_#A779FF]' : 'text-muted hover:text-moon')} onClick={() => void open(t)}>
+              <div key={t} className={clsx('group flex h-9 shrink-0 cursor-pointer items-center gap-2 border-r hairline px-3 text-[12px]', t === active ? 'bg-obsidian text-moon shadow-[inset_0_-1px_0_#b4a5ff]' : 'text-muted hover:text-moon')} onClick={() => void open(t)}>
                 {t.split('/').pop()}
                 <button aria-label={`Close ${t}`} onClick={(e) => { e.stopPropagation(); setTabs((x) => x.filter((y) => y !== t)); if (active === t) setActive(tabs.filter((y) => y !== t).pop() ?? null); }} className="opacity-0 group-hover:opacity-100"><X size={12} /></button>
               </div>
@@ -211,7 +211,7 @@ function Explorer({ files, active, onOpen }: { files: FileRecord[]; active: stri
       const Icon = f.kind === 'code' ? FileCode2 : f.kind === 'image' ? ImageIcon : FileText;
       return (
         <button key={n.path} onClick={() => onOpen(f.relPath)} title={f.limitation ?? f.relPath} style={{ paddingLeft: 10 + depth * 12 }}
-          className={clsx('flex w-full items-center gap-1.5 py-[3px] pr-2 text-left text-[12.5px]', active === f.relPath ? 'bg-violet-deep/20 text-moon' : 'text-[#c9bdd8] hover:bg-surface')}>
+          className={clsx('flex w-full items-center gap-1.5 py-[3px] pr-2 text-left text-[12.5px]', active === f.relPath ? 'bg-violet-deep/20 text-moon' : 'text-[#c4c4cc] hover:bg-surface')}>
           <Icon size={13} className={f.status === 'indexed' ? 'text-violet/80' : 'text-muted/50'} />
           <span className={clsx('truncate', f.status !== 'indexed' && 'text-muted/60')}>{n.name}</span>
           <span className="flex-1" />
@@ -368,7 +368,7 @@ function RelevantMemory({ relPath }: { relPath: string }) {
   return (
     <div className="max-h-40 shrink-0 overflow-auto border-t hairline px-3 py-2">
       <div className="rite mb-1 text-[10px] text-violet-pale/70">Remembered about this file</div>
-      {ms.map((m) => <button key={m.id} onClick={() => go('grimoire')} className="block w-full truncate text-left text-[12px] text-[#c9bdd8] hover:text-moon">{m.stale && <Badge tone="warn">stale</Badge>} {m.title}</button>)}
+      {ms.map((m) => <button key={m.id} onClick={() => go('grimoire')} className="block w-full truncate text-left text-[12px] text-[#c4c4cc] hover:text-moon">{m.stale && <Badge tone="warn">stale</Badge>} {m.title}</button>)}
     </div>
   );
 }

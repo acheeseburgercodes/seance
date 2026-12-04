@@ -4,10 +4,11 @@ import type { DisclosureRecord } from '@shared/types';
 import { EssenceMeter } from '../components/EssenceMeter';
 import { Badge, Button, Field, Input, Kbd, Panel, Select, Toggle } from '../components/ui';
 import { LEVELS } from '../features/ask/AskPanel';
+import { HauntedSettings } from '../horror/HauntedSettings';
 import { call, fmtAgo } from '../lib/api';
 import { attempt, useApp } from '../stores/app';
 
-const SECTIONS = ['Appearance', 'Accessibility', 'Audio', 'Orchestration', 'Budgets', 'Memory', 'Privacy', 'Indexing', 'Keyboard', 'Data', 'Diagnostics'] as const;
+const SECTIONS = ['Appearance', 'Haunted experience', 'Accessibility', 'Orchestration', 'Budgets', 'Memory', 'Privacy', 'Indexing', 'Keyboard', 'Data', 'Diagnostics'] as const;
 
 export default function Settings() {
   const { settings, updateSettings, workspace, agents, go, refreshAgents } = useApp();
@@ -23,8 +24,8 @@ export default function Settings() {
   return (
     <div className="flex h-full">
       <nav className="w-52 shrink-0 border-r hairline p-3">
-        <h1 className="rite mb-3 px-2 text-sm text-violet-pale">Settings</h1>
-        {SECTIONS.map((s) => <button key={s} onClick={() => setSection(s)} className={`block w-full rounded-md px-3 py-1.5 text-left text-[13px] ${section === s ? 'bg-violet-deep/20 text-moon' : 'text-muted hover:text-moon'}`}>{s}</button>)}
+        <h1 className="mb-3 px-2 text-[14px] font-semibold text-moon">Settings</h1>
+        {SECTIONS.map((s) => <button key={s} onClick={() => setSection(s)} className={`block w-full rounded-md px-3 py-1.5 text-left text-[13px] ${section === s ? 'bg-surface text-moon shadow-rim' : 'text-muted hover:text-moon'}`}>{s}</button>)}
         <button onClick={() => go('gateway')} className="mt-2 block w-full rounded-md px-3 py-1.5 text-left text-[13px] text-muted hover:text-moon">Providers & runtimes →</button>
         <button onClick={() => go('coven')} className="block w-full rounded-md px-3 py-1.5 text-left text-[13px] text-muted hover:text-moon">Agents →</button>
       </nav>
@@ -32,7 +33,7 @@ export default function Settings() {
         <div className="mx-auto max-w-3xl space-y-4">
           {section === 'Appearance' && (
             <Panel title="Atmosphere" bodyClass="space-y-4 p-4">
-              <Field label={`Animation intensity · ${Math.round(settings.animationIntensity * 100)}%`}><input type="range" min={0} max={1} step={0.05} value={settings.animationIntensity} onChange={(e) => u({ animationIntensity: Number(e.target.value) })} className="accent-[#8950E6]" /></Field>
+              <Field label={`Animation intensity · ${Math.round(settings.animationIntensity * 100)}%`}><input type="range" min={0} max={1} step={0.05} value={settings.animationIntensity} onChange={(e) => u({ animationIntensity: Number(e.target.value) })} className="accent-[#9d8cf2]" /></Field>
               <div className="grid grid-cols-2 gap-3">
                 <Toggle checked={settings.effects.fog} onChange={(v) => u({ effects: { fog: v } })} label="Spectral fog" />
                 <Toggle checked={settings.effects.particles} onChange={(v) => u({ effects: { particles: v } })} label="Floating dust" />
@@ -51,13 +52,7 @@ export default function Settings() {
               <Field label="Default explanation level"><Select value={settings.defaultLevel} onChange={(e) => u({ defaultLevel: e.target.value as typeof settings.defaultLevel })}>{LEVELS.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}</Select></Field>
             </Panel>
           )}
-          {section === 'Audio' && (
-            <Panel title="Audio" bodyClass="space-y-3 p-4">
-              <p className="text-[12px] text-muted">Audio is off by default. This build ships no audio assets, so these switches have nothing to play yet; they are kept so the preference persists once licensed sounds are added.</p>
-              <Toggle checked={settings.audio.ambient} onChange={(v) => u({ audio: { ambient: v } })} label="Ambient sound" disabled />
-              <Toggle checked={settings.audio.ui} onChange={(v) => u({ audio: { ui: v } })} label="Interface sounds" disabled />
-            </Panel>
-          )}
+          {section === 'Haunted experience' && <HauntedSettings />}
           {section === 'Orchestration' && (
             <Panel title="Orchestration limits" bodyClass="grid grid-cols-2 gap-3 p-4">
               <Field label="Default supervisor"><Select value={settings.defaultSupervisorId} onChange={(e) => u({ defaultSupervisorId: e.target.value })}>{agents.filter((a) => a.capabilities.includes('supervise')).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select></Field>

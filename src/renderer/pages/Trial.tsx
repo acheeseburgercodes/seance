@@ -98,7 +98,7 @@ function Session({ id, onAnswered }: { id: string; onAnswered: () => void }) {
           <div className="mt-5 space-y-3">
             {q.type === 'mcq' ? (
               <div className="space-y-1.5">{q.options.map((o, k) => (
-                <button key={k} onClick={() => setAnswer(o)} className={`flex w-full items-center gap-3 rounded-md p-3 text-left text-[13px] shadow-rim ${answer === o ? 'bg-violet-deep/30 shadow-[inset_0_0_0_1px_#8950E6]' : 'bg-void hover:bg-surface'}`}><span className="font-mono text-violet-pale">{'ABCD'[k]}</span><Markdown text={o} /></button>
+                <button key={k} onClick={() => setAnswer(o)} className={`flex w-full items-center gap-3 rounded-md p-3 text-left text-[13px] shadow-rim ${answer === o ? 'bg-violet-deep/30 shadow-[inset_0_0_0_1px_#9d8cf2]' : 'bg-void hover:bg-surface'}`}><span className="font-mono text-violet-pale">{'ABCD'[k]}</span><Markdown text={o} /></button>
               ))}</div>
             ) : q.type === 'numerical' ? <Input value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Your answer, with units" className="font-mono" /> : (
               <Textarea rows={q.type === 'long' || q.type === 'viva' ? 8 : 4} value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder={q.type === 'viva' ? 'Answer as you would aloud to an examiner…' : 'Your answer'} />

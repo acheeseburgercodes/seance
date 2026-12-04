@@ -12,6 +12,8 @@ import type {
   ResurrectionReport, RuntimeConfig, RuntimeHealth, SearchHit, SymbolRecord, UsageSummary, Workspace,
 } from './types';
 import type { WorkflowDef } from './schemas';
+import type { HorrorState } from './horror/types';
+import type { SolveResult } from './horror/mysteries';
 
 const ws = z.object({ workspaceId: idSchema });
 const wsPath = z.object({ workspaceId: idSchema, relPath: z.string().min(1).max(1024) });
@@ -137,6 +139,17 @@ export const ipcInputs = {
   'wf.validate': workflowSchema,
 
   'math.evaluate': z.object({ expression: z.string().min(1).max(2000) }),
+
+  // The Haunting: isolated campaign state only.
+  'horror.get': none,
+  'horror.prefs': z.object({
+    consented: z.boolean(), level: z.enum(['off', 'atmosphere', 'haunted', 'nightmare']), jumpScares: z.boolean(), audio: z.boolean(),
+    spatialAudio: z.boolean(), flashing: z.boolean(), intensity: z.number().min(0).max(1),
+  }).partial(),
+  'horror.solve': z.object({ id: z.string().regex(/^[ivx]{1,4}$/), answer: z.string().max(200) }),
+  'horror.scareShown': z.object({ id: z.enum(['reflection', 'corridor', 'static', 'knock']) }),
+  'horror.ending': z.object({ ending: z.enum(['rest', 'stay']) }),
+  'horror.reset': z.object({ confirm: z.literal(true) }),
 } as const;
 
 export type IpcChannel = keyof typeof ipcInputs;
@@ -252,6 +265,12 @@ export interface IpcOutputs {
   'wf.delete': { ok: true };
   'wf.validate': ValidationIssue[];
   'math.evaluate': { ok: boolean; result: string; latex: string | null; error: string | null };
+  'horror.get': HorrorState;
+  'horror.prefs': HorrorState;
+  'horror.solve': SolveResult & { state: HorrorState };
+  'horror.scareShown': HorrorState;
+  'horror.ending': HorrorState;
+  'horror.reset': HorrorState;
 }
 
 export interface IpcEvents {

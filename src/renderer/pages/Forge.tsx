@@ -14,10 +14,10 @@ const TOOLS: Array<{ id: ToolName; desc: string }> = [
   { id: 'retrieve_academic_material', desc: 'Lecture/document search' }, { id: 'search_project_memory', desc: 'Read the Grimoire' }, { id: 'save_learning_note', desc: 'Write to the Grimoire' },
   { id: 'get_learning_progress', desc: 'Learner progress' }, { id: 'verify_source_reference', desc: 'Check citations' }, { id: 'evaluate_math', desc: 'Restricted maths engine' },
 ];
-const ACCENTS = ['#A779FF', '#8950E6', '#B892FF', '#7C5CFF', '#C9B6FF', '#9F6BFF', '#D5BFFF', '#8E6CC9', '#7FD1AE', '#E6C26E'];
+const ACCENTS = ['#b4a5ff', '#9d8cf2', '#c3b8ff', '#8f80e8', '#C9B6FF', '#9F6BFF', '#d9d2ff', '#8E6CC9', '#7FD1AE', '#E6C26E'];
 
 const blank = (): AgentConfig => ({
-  id: `agent_${Date.now().toString(36)}`, name: 'The Familiar', title: 'Custom entity', description: 'A new entity of your own design.', avatar: 'star', accent: '#A779FF',
+  id: `agent_${Date.now().toString(36)}`, name: 'The Familiar', title: 'Custom entity', description: 'A new entity of your own design.', avatar: 'star', accent: '#b4a5ff',
   instructions: 'You are a careful, grounded assistant. Cite sources with the provided tags.', capabilities: ['explain'], runtimeId: 'native', providerId: null, modelId: null,
   allowedTools: ['search_project', 'read_file_range'], memoryPolicy: { read: true, write: false, shareExternal: false },
   budget: { maxSteps: 4, maxTokens: 24000, maxCostUsd: null, timeoutMs: 180000 }, delegation: { canDelegate: false, maxDepth: 0, allowedAgents: [] },
@@ -58,7 +58,7 @@ export default function Forge() {
         <Button variant="primary" size="sm" onClick={() => { setA(blank()); setTest(null); }}><FlaskConical size={12} /> New entity</Button>
         <div className="rite mt-3 px-1 text-[10px] text-muted">Entities</div>
         {agents.map((x) => (
-          <button key={x.id} onClick={() => { setA(x); setTest(null); }} className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-[12.5px] ${x.id === a.id ? 'bg-violet-deep/25 shadow-[inset_0_0_0_1px_#5522A8]' : 'hover:bg-surface'}`}>
+          <button key={x.id} onClick={() => { setA(x); setTest(null); }} className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-[12.5px] ${x.id === a.id ? 'bg-violet-deep/25 shadow-[inset_0_0_0_1px_#3b3466]' : 'hover:bg-surface'}`}>
             <Glyph name={x.avatar} size={16} color={x.accent} />{x.name}
           </button>
         ))}
@@ -80,10 +80,10 @@ export default function Forge() {
             </div>
             <Field label="Description"><Textarea rows={2} value={a.description} onChange={(e) => set('description', e.target.value)} /></Field>
             <Field label="Sigil">
-              <div className="flex flex-wrap gap-1">{AVATARS.map((g) => <button key={g} onClick={() => set('avatar', g)} className={`rounded-md p-1.5 ${a.avatar === g ? 'bg-violet-deep/30 shadow-[inset_0_0_0_1px_#8950E6]' : 'hover:bg-surface'}`} aria-label={g}><Glyph name={g} size={20} color={a.accent} /></button>)}</div>
+              <div className="flex flex-wrap gap-1">{AVATARS.map((g) => <button key={g} onClick={() => set('avatar', g)} className={`rounded-md p-1.5 ${a.avatar === g ? 'bg-violet-deep/30 shadow-[inset_0_0_0_1px_#9d8cf2]' : 'hover:bg-surface'}`} aria-label={g}><Glyph name={g} size={20} color={a.accent} /></button>)}</div>
             </Field>
             <Field label="Accent">
-              <div className="flex gap-1.5">{ACCENTS.map((c) => <button key={c} onClick={() => set('accent', c)} aria-label={c} className="h-6 w-6 rounded-full" style={{ background: c, boxShadow: a.accent === c ? '0 0 0 2px #030205, 0 0 0 3px #EEEAF4' : 'none' }} />)}</div>
+              <div className="flex gap-1.5">{ACCENTS.map((c) => <button key={c} onClick={() => set('accent', c)} aria-label={c} className="h-6 w-6 rounded-full" style={{ background: c, boxShadow: a.accent === c ? '0 0 0 2px #070708, 0 0 0 3px #ececef' : 'none' }} />)}</div>
             </Field>
           </Panel>
 
@@ -106,7 +106,7 @@ export default function Forge() {
               </>
             )}
             <Field label="Capabilities" hint="Routing uses these, not the name">
-              <div className="flex flex-wrap gap-1">{CAPS.map((c) => <button key={c} onClick={() => set('capabilities', a.capabilities.includes(c) ? a.capabilities.filter((x) => x !== c) : [...a.capabilities, c])} className={`rounded px-2 py-0.5 text-[11px] ${a.capabilities.includes(c) ? 'bg-violet-deep/40 text-violet-pale shadow-[inset_0_0_0_1px_#8950E6]' : 'bg-void text-muted shadow-rim'}`}>{c}</button>)}</div>
+              <div className="flex flex-wrap gap-1">{CAPS.map((c) => <button key={c} onClick={() => set('capabilities', a.capabilities.includes(c) ? a.capabilities.filter((x) => x !== c) : [...a.capabilities, c])} className={`rounded px-2 py-0.5 text-[11px] ${a.capabilities.includes(c) ? 'bg-violet-deep/40 text-violet-pale shadow-[inset_0_0_0_1px_#9d8cf2]' : 'bg-void text-muted shadow-rim'}`}>{c}</button>)}</div>
             </Field>
           </Panel>
 
@@ -118,7 +118,7 @@ export default function Forge() {
           <Panel title="Tools and permissions" bodyClass="space-y-2 p-4">
             {TOOLS.map((t) => (
               <label key={t.id} className="flex items-center gap-2 text-[12.5px]">
-                <input type="checkbox" className="accent-[#8950E6]" checked={a.allowedTools.includes(t.id)} onChange={(e) => set('allowedTools', e.target.checked ? [...a.allowedTools, t.id] : a.allowedTools.filter((x) => x !== t.id))} />
+                <input type="checkbox" className="accent-[#9d8cf2]" checked={a.allowedTools.includes(t.id)} onChange={(e) => set('allowedTools', e.target.checked ? [...a.allowedTools, t.id] : a.allowedTools.filter((x) => x !== t.id))} />
                 <span className="font-mono text-[11.5px]">{t.id}</span><span className="text-muted">— {t.desc}</span>
               </label>
             ))}
@@ -148,7 +148,7 @@ export default function Forge() {
           </motion.div>
           <h2 className="script mt-4 text-2xl" style={{ color: a.accent }}>{a.name}</h2>
           <div className="text-[11px] uppercase tracking-wider text-muted">{a.title}</div>
-          <p className="mt-3 text-center text-[12px] leading-relaxed text-[#c9bdd8]">{a.description}</p>
+          <p className="mt-3 text-center text-[12px] leading-relaxed text-[#c4c4cc]">{a.description}</p>
           <div className="mt-3 flex flex-wrap justify-center gap-1">{a.capabilities.map((c) => <Badge key={c} tone="violet">{c}</Badge>)}</div>
         </div>
         {warnings.length > 0 && <div className="space-y-1 rounded-lg bg-[#1c1708] p-3 text-[11.5px] text-warn shadow-[inset_0_0_0_1px_#4d3f1c]">{warnings.map((w) => <p key={w}>{w}</p>)}</div>}

@@ -26,6 +26,8 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'", // Monaco, KaTeX and Mermaid inject styles
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
+  "media-src 'self'", // bundled Haunting footage only; nothing remote
+
   "worker-src 'self' blob:",
   "connect-src 'self'" + (isDev ? ' ws://localhost:* http://localhost:*' : ''),
   "object-src 'none'",

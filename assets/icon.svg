@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="lens" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd2a1"/>
+      <stop offset="0.55" stop-color="#f08a3c"/>
+      <stop offset="1" stop-color="#7a2c08"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="50%">
+      <stop offset="0" stop-color="#3b3466" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#070708" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0c0c0e"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#26262b" stroke-width="4"/>
+  <g transform="translate(64 60) scale(1.5)">
+    <path d="M128 30 C96 30 46 110 46 160 C46 198 82 216 128 216 C174 216 210 198 210 160 C210 110 160 30 128 30 Z" fill="none" stroke="#b4a5ff" stroke-width="14" stroke-linejoin="round"/>
+    <circle cx="128" cy="118" r="28" fill="#0c0c0e" stroke="#b4a5ff" stroke-width="12"/>
+    <circle cx="128" cy="118" r="15" fill="url(#lens)"/>
+    <circle cx="84" cy="182" r="9" fill="#b4a5ff"/>
+    <circle cx="172" cy="182" r="9" fill="#b4a5ff"/>
+  </g>
+</svg>

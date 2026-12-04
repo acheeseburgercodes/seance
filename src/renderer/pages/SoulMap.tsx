@@ -8,7 +8,7 @@ import { call } from '../lib/api';
 import { useApp } from '../stores/app';
 
 type Include = 'files' | 'symbols' | 'concepts' | 'notes' | 'directories';
-const COLORS: Record<GraphNode['type'], string> = { file: '#8950E6', symbol: '#7C5CFF', module: '#A779FF', concept: '#D5BFFF', note: '#E6C26E', directory: '#5d4f70' };
+const COLORS: Record<GraphNode['type'], string> = { file: '#9d8cf2', symbol: '#8f80e8', module: '#b4a5ff', concept: '#d9d2ff', note: '#E6C26E', directory: '#5c5c66' };
 
 export default function SoulMap() {
   const { workspace, openSource, go, setConcept, index } = useApp();
@@ -66,7 +66,7 @@ export default function SoulMap() {
     return {
       id: n.id, position: p, data: { label: n.label },
       style: {
-        background: n.type === 'concept' ? '#1a1325' : '#0E0B14', color: '#EEEAF4', border: `1px solid ${stale ? '#E6C26E' : selected === n.id ? '#D5BFFF' : color}`,
+        background: n.type === 'concept' ? '#1a1a1e' : '#111113', color: '#ececef', border: `1px solid ${stale ? '#E6C26E' : selected === n.id ? '#d9d2ff' : color}`,
         borderRadius: n.type === 'concept' ? 999 : 6, fontSize: n.type === 'directory' ? 10 : 11, padding: '3px 8px', width: 'auto', maxWidth: 180, opacity: dim ? 0.15 : 1,
         boxShadow: selected === n.id ? `0 0 18px -2px ${color}` : explored ? `0 0 8px -4px ${color}` : 'none', transition: 'opacity 240ms, box-shadow 240ms, transform 600ms',
       },
@@ -75,7 +75,7 @@ export default function SoulMap() {
 
   const edges: Edge[] = useMemo(() => graph.edges.filter((e) => !verifiedOnly || e.verified).map((e) => ({
     id: e.id, source: e.source, target: e.target, type: 'straight', className: e.verified ? '' : 'inferred', animated: !!selected && (e.source === selected || e.target === selected),
-    style: { stroke: e.kind === 'prerequisite' ? '#B892FF' : e.kind === 'references' ? '#E6C26E' : e.kind === 'contains' ? '#2D203F' : '#5522A8', strokeOpacity: neighbours && !(neighbours.has(e.source) && neighbours.has(e.target)) ? 0.08 : 0.8 },
+    style: { stroke: e.kind === 'prerequisite' ? '#c3b8ff' : e.kind === 'references' ? '#E6C26E' : e.kind === 'contains' ? '#26262b' : '#3b3466', strokeOpacity: neighbours && !(neighbours.has(e.source) && neighbours.has(e.target)) ? 0.08 : 0.8 },
   })), [graph.edges, verifiedOnly, selected, neighbours]);
 
   const onClick: NodeMouseHandler = (_e, n) => setSelected(n.id === selected ? null : n.id);
@@ -109,7 +109,7 @@ export default function SoulMap() {
         </div>
         {graph.nodes.length && Object.keys(pos).length ? (
           <ReactFlow key={layoutRound} className="soulmap" nodes={nodes} edges={edges} onNodeClick={onClick} onNodeDoubleClick={onDouble} onPaneClick={() => setSelected(null)} fitView minZoom={0.05} maxZoom={2.5} colorMode="dark" nodesConnectable={false} onlyRenderVisibleElements>
-            <Background color="#140f1d" gap={28} />
+            <Background color="#141417" gap={28} />
             <MiniMap pannable zoomable nodeColor={(n) => COLORS[graph.nodes.find((x) => x.id === n.id)?.type ?? 'file']} maskColor="rgba(3,2,5,0.75)" />
             <Controls showInteractive={false} />
           </ReactFlow>
@@ -122,7 +122,7 @@ export default function SoulMap() {
               <div className="text-[10px] uppercase tracking-wider text-muted">{sel.type}</div>
               <h3 className="script text-xl text-violet-pale">{sel.label}</h3>
               {sel.ref && <p className="font-mono text-[11px] text-muted">{sel.ref.relPath}</p>}
-              {typeof sel.meta?.summary === 'string' && <p className="mt-2 text-[12.5px] text-[#c9bdd8]">{sel.meta.summary}</p>}
+              {typeof sel.meta?.summary === 'string' && <p className="mt-2 text-[12.5px] text-[#c4c4cc]">{sel.meta.summary}</p>}
               <div className="mt-2 flex flex-wrap gap-1">{Object.entries(sel.meta ?? {}).filter(([k]) => k !== 'summary').map(([k, v]) => <Badge key={k}>{k}: {String(v)}</Badge>)}</div>
               <p className="mt-3 text-[11px] text-muted">{graph.edges.filter((e) => e.source === sel.id || e.target === sel.id).length} connections · {graph.edges.filter((e) => (e.source === sel.id || e.target === sel.id) && !e.verified).length} inferred</p>
               <Button size="sm" className="mt-2" onClick={() => onDouble({} as never, { id: sel.id } as Node)}>Open</Button>
@@ -133,7 +133,7 @@ export default function SoulMap() {
               <h3 className="rite mb-2 text-[10.5px] text-violet-pale/80">Ghost Files</h3>
               <p className="mb-3 text-[11px] text-muted">“Confirmed” findings are mechanically certain. “Heuristic” ones are likely but need your judgement (dynamic imports, entry points, reflection).</p>
               {ghosts.map((g, i) => (
-                <button key={i} onClick={() => g.refs[0] && openSource({ relPath: g.refs[0].relPath, line: g.refs[0].startLine })} className="mb-1.5 block w-full rounded-md bg-surface p-2 text-left shadow-rim hover:bg-[#1d1528]">
+                <button key={i} onClick={() => g.refs[0] && openSource({ relPath: g.refs[0].relPath, line: g.refs[0].startLine })} className="mb-1.5 block w-full rounded-md bg-surface p-2 text-left shadow-rim hover:bg-[#1f1f23]">
                   <div className="flex items-center gap-1.5"><Badge tone={g.confidence === 'confirmed' ? 'bad' : 'warn'}>{g.confidence}</Badge><span className="text-[10.5px] text-muted">{g.kind.replace(/_/g, ' ')}</span></div>
                   <div className="mt-1 truncate text-[12px]">{g.title}</div>
                   <div className="text-[11px] text-muted">{g.detail}</div>

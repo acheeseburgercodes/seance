@@ -128,7 +128,7 @@ export function AskPanel({ pending, onPendingConsumed, compact = false }: { pend
             const on = selected.includes(a.id);
             return (
               <button key={a.id} onClick={() => setSelected((s) => (mode === 'coven' ? (on ? s.filter((x) => x !== a.id) : [...s, a.id]) : [a.id]))}
-                className={clsx('flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-2.5 text-[11.5px] transition-colors', on ? 'bg-violet-deep/30 text-moon shadow-[inset_0_0_0_1px_#8950E6]' : 'bg-void text-muted shadow-rim hover:text-moon')}>
+                className={clsx('flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-2.5 text-[11.5px] transition-colors', on ? 'bg-violet-deep/30 text-moon shadow-[inset_0_0_0_1px_#9d8cf2]' : 'bg-void text-muted shadow-rim hover:text-moon')}>
                 <AgentSigil avatar={a.avatar} accent={a.accent} state={on ? 'queued' : 'dormant'} size={22} />
                 {a.name.replace(/^The /, '')}
               </button>
@@ -166,7 +166,7 @@ export function AskPanel({ pending, onPendingConsumed, compact = false }: { pend
       </div>
 
       <form className="shrink-0 border-t hairline p-3" onSubmit={(e) => { e.preventDefault(); void send({ request: text }); }}>
-        <div className="flex items-end gap-2 rounded-lg bg-void p-1.5 shadow-rim focus-within:shadow-[inset_0_0_0_1px_#5522A8]">
+        <div className="flex items-end gap-2 rounded-lg bg-void p-1.5 shadow-rim focus-within:shadow-[inset_0_0_0_1px_#3b3466]">
           <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} placeholder={workspace ? 'Ask a question…' : 'Open a workspace first'} disabled={!workspace}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send({ request: text }); } }}
             className="max-h-40 min-h-[40px] flex-1 resize-none bg-transparent px-2 py-1.5 text-[13px] text-moon placeholder:text-muted/60 focus:outline-none" />
@@ -219,7 +219,7 @@ export function LiveExecution({ v, onCite }: { v: ExecutionView; onCite: (r: Sou
 
 function ApprovalBar({ v }: { v: ExecutionView }) {
   return (
-    <div className="mt-3 flex items-center gap-2 rounded-md bg-surface p-2 shadow-[inset_0_0_0_1px_#5522A8]">
+    <div className="mt-3 flex items-center gap-2 rounded-md bg-surface p-2 shadow-[inset_0_0_0_1px_#3b3466]">
       <span className="flex-1 text-xs">Approval needed: {v.approval!.message}</span>
       <Button size="sm" variant="danger" onClick={() => void call('exec.approve', { id: v.id, stepId: v.approval!.stepId, approved: false })}>Decline</Button>
       <Button size="sm" variant="primary" onClick={() => void call('exec.approve', { id: v.id, stepId: v.approval!.stepId, approved: true })}>Approve</Button>

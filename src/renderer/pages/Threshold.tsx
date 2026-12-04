@@ -2,22 +2,28 @@ import { motion } from 'motion/react';
 import { BookMarked, FileUp, FolderOpen, GraduationCap, Hourglass, Lightbulb, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ProviderHealth, Workspace, WorkspaceType } from '@shared/types';
-import { Glyph, PortalSigil } from '../components/Sigil';
+import { AgentFigure } from '../components/AgentFigure';
+import { BrandMark } from '../components/BrandMark';
+import { Glyph } from '../components/Sigil';
 import { Badge, Button, Field, Input, Modal, Select } from '../components/ui';
 import { Onboarding } from '../features/providers/Onboarding';
+import { HauntedStudy } from '../horror/study/HauntedStudy';
+import { useHorror } from '../horror/store';
 import { call, fmtAgo } from '../lib/api';
 import { attempt, useApp } from '../stores/app';
 
 const TYPE_LABEL: Record<WorkspaceType, string> = { code: 'Code project', academic: 'Academic', research: 'Research', concept: 'Concept', general: 'General' };
 
 export function Threshold() {
-  const { workspaces, openWorkspace, refresh, settings, providers, runtimes, agents } = useApp();
+  const { workspaces, openWorkspace, refresh, settings, providers, runtimes, agents, go } = useApp();
+  const consented = useHorror((s) => !!s.state?.consented);
+  const atmosphere = useHorror((s) => !!s.state?.consented && s.state.level !== 'off');
   const [modal, setModal] = useState<null | 'academic' | 'concept' | 'onboarding'>(null);
   const [health, setHealth] = useState<Record<string, ProviderHealth>>({});
   const [form, setForm] = useState({ name: '', topic: '', subject: '' });
   const [drag, setDrag] = useState(false);
 
-  useEffect(() => { if (settings && !settings.onboardingComplete) setModal('onboarding'); }, [settings?.onboardingComplete]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (settings && consented && !settings.onboardingComplete) setModal('onboarding'); }, [settings?.onboardingComplete, consented]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     for (const p of providers.filter((x) => x.enabled)) void call('providers.test', { id: p.id }).then((h) => setHealth((s) => ({ ...s, [p.id]: h }))).catch(() => undefined);
   }, [providers]);
@@ -59,24 +65,30 @@ export function Threshold() {
 
   return (
     <div className={`flex h-full ${drag ? 'bg-violet-deep/5' : ''}`} onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={(e) => void onDrop(e)}>
-      <div className="flex flex-1 flex-col items-center justify-center px-8">
-        <PortalSigil size={290} awake onClick={() => (last ? void openWorkspace(last.id, 'resurrection') : void openProject())} />
-        <motion.h1 className="rite mt-6 text-[34px] text-moon glow-text" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>Séance</motion.h1>
-        <p className="script mt-1 text-lg italic text-muted">Every question summons a deeper understanding.</p>
-        <div className="mt-8 grid w-[620px] grid-cols-3 gap-2.5">
-          <Action icon={<FolderOpen size={16} />} label="Open project" sub="A code folder" onClick={() => void openProject()} />
-          <Action icon={<FileUp size={16} />} label="Import documents" sub="PDF, DOCX, PPTX, XLSX…" onClick={() => void importDocs()} />
-          <Action icon={<GraduationCap size={16} />} label="Academic workspace" sub="A subject or course" onClick={() => setModal('academic')} />
-          <Action icon={<Lightbulb size={16} />} label="Learn a concept" sub="No files needed" onClick={() => setModal('concept')} />
-          <Action icon={<Hourglass size={16} />} label="Resume" sub={last ? last.name : 'No previous session'} disabled={!last} onClick={() => last && void openWorkspace(last.id, 'resurrection')} />
-          <Action icon={<BookMarked size={16} />} label="Connect intelligence" sub="Local or cloud models" onClick={() => setModal('onboarding')} />
+      <div className="flex min-w-0 flex-1">
+        <div className="flex w-[440px] shrink-0 flex-col justify-center px-10">
+          <p className="text-[12px] text-faint">{greeting()}</p>
+          <motion.h1 className="display mt-2 text-[34px] text-moon" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>What will you uncover tonight?</motion.h1>
+          <p className="mt-3 text-[13.5px] leading-relaxed text-muted">Open a project or your notes. The Coven reads it locally, explains it at your level and remembers what you learn.</p>
+          <div className="mt-7 space-y-1">
+            <Action icon={<FolderOpen size={15} />} label="Open project" sub="A code folder" kbd="O" onClick={() => void openProject()} />
+            <Action icon={<FileUp size={15} />} label="Import documents" sub="PDF, DOCX, PPTX, XLSX, notebooks" onClick={() => void importDocs()} />
+            <Action icon={<GraduationCap size={15} />} label="Academic workspace" sub="A subject or course" onClick={() => setModal('academic')} />
+            <Action icon={<Lightbulb size={15} />} label="Learn a concept" sub="No files needed" onClick={() => setModal('concept')} />
+            <Action icon={<Hourglass size={15} />} label="Resume" sub={last ? last.name : 'No previous session'} disabled={!last} onClick={() => last && void openWorkspace(last.id, 'resurrection')} />
+            <Action icon={<BookMarked size={15} />} label="Connect intelligence" sub="Local or cloud models" onClick={() => setModal('onboarding')} />
+          </div>
+          <p className="mt-5 text-[11.5px] text-faint">Drop a folder or files anywhere here to begin.</p>
         </div>
-        <p className="mt-4 text-[11px] text-muted/70">Drop a folder or files anywhere here to begin.</p>
+        <div className="relative m-3 ml-0 min-w-0 flex-1 overflow-hidden rounded-xl shadow-rim">
+          {atmosphere ? <HauntedStudy onDoor={() => go('room13')} /> : <QuietPane />}
+        </div>
       </div>
 
-      <aside className="flex w-[340px] shrink-0 flex-col gap-3 border-l hairline bg-void/40 p-4">
+      <aside className="flex w-[300px] shrink-0 flex-col gap-3 border-l hairline bg-void p-3">
         <div className="panel p-3.5">
-          <h3 className="rite text-[10.5px] text-violet-pale/80">Connected intelligence</h3>
+          <h3 className="rite">Connected intelligence</h3>
+          <div className="mt-2 flex flex-wrap gap-1.5">{agents.filter((a) => a.enabled).map((a) => <AgentFigure key={a.id} avatar={a.avatar} accent={a.accent} size={28} label={a.name} state={a.deterministic || a.providerId || a.runtimeId !== 'native' ? 'queued' : 'dormant'} />)}</div>
           <div className="mt-2 space-y-1.5 text-[12.5px]">
             {providers.length === 0 && <p className="text-xs text-muted">No model providers. Offline file intelligence is available.</p>}
             {providers.map((p) => (
@@ -92,7 +104,7 @@ export function Threshold() {
           </div>
         </div>
         <div className="panel min-h-0 flex-1 overflow-auto p-3.5">
-          <h3 className="rite text-[10.5px] text-violet-pale/80">Recent workspaces</h3>
+          <h3 className="rite">Recent workspaces</h3>
           <ul className="mt-2 space-y-1">
             {recent.map((w) => <RecentItem key={w.id} w={w} onOpen={() => void openWorkspace(w.id)} onDelete={async () => { if (confirm(`Remove "${w.name}" from SÉANCE? Its index, memory and conversations are deleted. Your files are not touched.`)) { await call('ws.delete', { id: w.id }); await refresh(); } }} />)}
             {!recent.length && <li className="text-xs text-muted">None yet.</li>}
@@ -122,20 +134,38 @@ export function Threshold() {
   );
 }
 
-function Action({ icon, label, sub, onClick, disabled }: { icon: React.ReactNode; label: string; sub: string; onClick: () => void; disabled?: boolean }) {
+function Action({ icon, label, sub, onClick, disabled, kbd }: { icon: React.ReactNode; label: string; sub: string; onClick: () => void; disabled?: boolean; kbd?: string }) {
   return (
-    <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} disabled={disabled} onClick={onClick}
-      className="panel group flex items-start gap-3 p-3.5 text-left transition-shadow hover:shadow-[inset_0_0_0_1px_#5522A8,0_0_24px_-10px_rgba(167,121,255,0.6)] disabled:opacity-40">
-      <span className="mt-0.5 text-violet-spectral">{icon}</span>
-      <span><span className="block text-[13px] font-medium">{label}</span><span className="block truncate text-[11px] text-muted">{sub}</span></span>
-    </motion.button>
+    <button disabled={disabled} onClick={onClick}
+      className="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-surface disabled:opacity-35">
+      <span className="flex h-8 w-8 items-center justify-center rounded-md bg-surface text-muted shadow-rim group-hover:text-violet-spectral">{icon}</span>
+      <span className="min-w-0 flex-1"><span className="block text-[13px] font-medium text-moon">{label}</span><span className="block truncate text-[11.5px] text-muted">{sub}</span></span>
+      {kbd && <span className="font-mono text-[10.5px] text-faint">{kbd}</span>}
+    </button>
+  );
+}
+
+function greeting(): string {
+  const h = new Date().getHours();
+  return h < 5 ? 'It is very late.' : h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.';
+}
+
+/** The workspace without the Haunting: a calm, empty pane. */
+function QuietPane() {
+  return (
+    <div className="flex h-full items-center justify-center bg-obsidian">
+      <div className="text-center">
+        <BrandMark size={40} stroke="#3a3a42" lens={null} className="mx-auto" />
+        <p className="mt-3 text-[12.5px] text-faint">Every question summons a deeper understanding.</p>
+      </div>
+    </div>
   );
 }
 
 function RecentItem({ w, onOpen, onDelete }: { w: Workspace; onOpen: () => void; onDelete: () => void }) {
   return (
     <li className="group flex items-center gap-2.5 rounded-md px-2 py-2 hover:bg-surface">
-      <Glyph name={w.icon} size={18} color="#8950E6" />
+      <Glyph name={w.icon} size={18} color="#9d8cf2" />
       <button className="min-w-0 flex-1 text-left" onClick={onOpen}>
         <div className="truncate text-[13px]">{w.name}</div>
         <div className="text-[11px] text-muted">{TYPE_LABEL[w.type]} · {fmtAgo(w.lastOpenedAt ?? w.createdAt)}</div>

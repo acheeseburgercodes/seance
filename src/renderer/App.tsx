@@ -3,6 +3,8 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 import { Ambient, CursorParticles } from './effects/Ambient';
 import { Startup } from './effects/Startup';
+import { HorrorRoot } from './horror/HorrorRoot';
+import { useHorror } from './horror/store';
 import { Shell } from './layouts/Shell';
 import { call, on } from './lib/api';
 import { Threshold } from './pages/Threshold';
@@ -20,15 +22,18 @@ const Trial = lazy(() => import('./pages/Trial'));
 const Resurrection = lazy(() => import('./pages/Resurrection'));
 const Gateway = lazy(() => import('./pages/Gateway'));
 const SettingsPage = lazy(() => import('./pages/Settings'));
+const RoomXIII = lazy(() => import('./pages/RoomXIII'));
 
 const PAGES: Record<Page, React.ComponentType> = {
   threshold: Threshold, crypt: Crypt, ritual: RitualChamber, coven: Coven, forge: Forge, soulmap: SoulMap, grimoire: Grimoire,
-  athenaeum: Athenaeum, trial: Trial, resurrection: Resurrection, gateway: Gateway, settings: SettingsPage,
+  athenaeum: Athenaeum, trial: Trial, resurrection: Resurrection, gateway: Gateway, settings: SettingsPage, room13: RoomXIII,
 };
 
 export function App() {
   const { page, settings, refresh, setIndex, toast, setPalette, updateSettings, workspace } = useApp();
   const apply = useExec((s) => s.apply);
+  const consented = useHorror((s) => !!s.state?.consented);
+  const atmosphere = useHorror((s) => !!s.state?.consented && s.state.level !== 'off');
   const [intro, setIntro] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -71,7 +76,7 @@ export function App() {
   const pageKey = `${page}:${workspace?.id ?? ''}`;
   return (
     <>
-      <Ambient />
+      {atmosphere && <Ambient />}
       <CursorParticles />
       <Shell>
         <AnimatePresence mode="wait">
@@ -83,7 +88,8 @@ export function App() {
         </AnimatePresence>
       </Shell>
       <CommandPalette />
-      <AnimatePresence>{intro && <Startup onDone={() => { setIntro(false); void updateSettings({ startupCinematicSeen: true }); }} />}</AnimatePresence>
+      <HorrorRoot />
+      <AnimatePresence>{intro && consented && <Startup onDone={() => { setIntro(false); void updateSettings({ startupCinematicSeen: true }); }} />}</AnimatePresence>
     </>
   );
 }

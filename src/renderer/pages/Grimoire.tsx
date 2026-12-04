@@ -53,7 +53,7 @@ export default function Grimoire() {
               <div className="truncate text-[13px]">{c.title}</div><div className="text-[11px] text-muted">{c.mode} · {fmtAgo(c.updatedAt)}{c.memoryEnabled ? '' : ' · memory off'}</div>
             </button></li>
           )) : items.map((m) => (
-            <li key={m.id}><button onClick={() => { setSel(m); setEdit(null); }} className={`w-full rounded-md px-3 py-2 text-left ${sel?.id === m.id ? 'bg-violet-deep/20 shadow-[inset_0_0_0_1px_#5522A8]' : 'hover:bg-surface'}`}>
+            <li key={m.id}><button onClick={() => { setSel(m); setEdit(null); }} className={`w-full rounded-md px-3 py-2 text-left ${sel?.id === m.id ? 'bg-violet-deep/20 shadow-[inset_0_0_0_1px_#3b3466]' : 'hover:bg-surface'}`}>
               <div className="flex items-center gap-1.5">{m.pinned && <Pin size={11} className="text-violet-spectral" />}<span className="truncate text-[13px]">{m.title}</span></div>
               <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-muted">
                 <span>{m.type}</span>·<span>{fmtAgo(m.updatedAt)}</span>{m.stale && <Badge tone="warn">stale</Badge>}{m.sources.length > 0 && <span>{m.sources.length} source(s)</span>}

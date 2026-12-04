@@ -54,7 +54,7 @@ export default function Coven() {
                 </div>
                 <Toggle checked={a.enabled} onChange={(v) => void attempt(async () => { await call('agents.save', { ...a, enabled: v }); await refreshAgents(); })} />
               </div>
-              <p className="mt-3 flex-1 text-[12.5px] leading-relaxed text-[#c9bdd8]">{a.description}</p>
+              <p className="mt-3 flex-1 text-[12.5px] leading-relaxed text-[#c4c4cc]">{a.description}</p>
               <div className="mt-3 flex flex-wrap gap-1">{a.capabilities.map((c) => <Badge key={c} tone="violet">{c}</Badge>)}</div>
               <dl className="mt-3 grid grid-cols-[80px_1fr] gap-y-0.5 text-[11.5px]">
                 <dt className="text-muted">Runtime</dt><dd className="truncate">{rt?.name ?? a.runtimeId}</dd>

@@ -69,7 +69,7 @@ export default function Athenaeum() {
           {genError && <p role="alert" className="text-[11px] text-bad">{genError}</p>}
         </div>
         {next?.concept && (
-          <button onClick={() => select(next.concept!)} className="m-2 rounded-lg bg-violet-deep/15 p-2.5 text-left shadow-[inset_0_0_0_1px_#5522A8]">
+          <button onClick={() => select(next.concept!)} className="m-2 rounded-lg bg-violet-deep/15 p-2.5 text-left shadow-[inset_0_0_0_1px_#3b3466]">
             <div className="text-[10px] uppercase tracking-wider text-violet-pale/80">Recommended next</div>
             <div className="text-[13px]">{next.concept.name}</div>
             <div className="text-[11px] text-muted">{next.reason}</div>
@@ -97,7 +97,7 @@ export default function Athenaeum() {
                     <div className="flex items-start gap-3">
                       <div className="flex-1">
                         <h2 className="script text-3xl text-violet-pale">{cur.name}</h2>
-                        <p className="mt-1 text-[13px] text-[#c9bdd8]">{cur.summary || 'No summary yet.'}</p>
+                        <p className="mt-1 text-[13px] text-[#c4c4cc]">{cur.summary || 'No summary yet.'}</p>
                         {cur.prerequisites.length > 0 && <div className="mt-2 flex flex-wrap items-center gap-1 text-[11px] text-muted">Builds on: {cur.prerequisites.map((p) => byId.get(p)).filter(Boolean).map((p) => <button key={p!.id} onClick={() => select(p!)} className="rounded bg-surface px-1.5 py-0.5 text-violet-pale shadow-rim">{p!.name}</button>)}</div>}
                       </div>
                       <div className="w-40 text-right text-[11px] text-muted">
@@ -135,7 +135,7 @@ function ConceptItem({ c, depth, children, active, onSelect, byId }: { c: Concep
   return (
     <div>
       <button onClick={() => onSelect(c)} style={{ paddingLeft: 10 + depth * 14 }} className={`flex w-full items-center gap-2 rounded-md py-1.5 pr-2 text-left ${active === c.id ? 'bg-violet-deep/20' : 'hover:bg-surface'}`}>
-        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: c.mastery >= 0.7 ? '#7FD1AE' : c.attempts ? '#E6C26E' : c.viewed ? '#8950E6' : '#2D203F' }} title={c.mastery >= 0.7 ? 'demonstrated' : c.attempts ? 'practising' : c.viewed ? 'viewed' : 'unseen'} />
+        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: c.mastery >= 0.7 ? '#7FD1AE' : c.attempts ? '#E6C26E' : c.viewed ? '#9d8cf2' : '#26262b' }} title={c.mastery >= 0.7 ? 'demonstrated' : c.attempts ? 'practising' : c.viewed ? 'viewed' : 'unseen'} />
         <span className={`truncate text-[12.5px] ${ready ? '' : 'text-muted'}`}>{c.name}</span>
       </button>
       {kids.map((k) => <ConceptItem key={k.id} c={k} depth={depth + 1} children={children} active={active} onSelect={onSelect} byId={byId} />)}

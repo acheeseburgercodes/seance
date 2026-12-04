@@ -254,6 +254,13 @@ export function registerIpc(s: Services, emit: Emit, isTrustedSender: (e: IpcMai
     'wf.validate': (i: Parameters<typeof s.workflows.save>[0]) => validateWorkflow(i, s.agents.list(), (a) => s.engine.usable(a)),
 
     'math.evaluate': (i: { expression: string }) => evaluateMath(i.expression),
+
+    'horror.get': () => s.horror.get(),
+    'horror.prefs': (i: Parameters<typeof s.horror.setPrefs>[0]) => s.horror.setPrefs(i),
+    'horror.solve': (i: { id: string; answer: string }) => s.horror.solve(i.id, i.answer),
+    'horror.scareShown': (i: { id: 'reflection' | 'corridor' | 'static' | 'knock' }) => s.horror.scareShown(i.id),
+    'horror.ending': (i: { ending: 'rest' | 'stay' }) => s.horror.setEnding(i.ending),
+    'horror.reset': () => s.horror.reset(),
   } as unknown as Handlers;
 
   ipcMain.handle(IPC_INVOKE, async (e, channel: unknown, payload: unknown): Promise<IpcResult<unknown>> => {
